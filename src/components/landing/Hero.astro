@@ -1,0 +1,89 @@
+---
+/** Escena 1: la foto llena la pantalla y se encoge a tarjeta entre las palabras. */
+import Foto from "./Foto.astro";
+import Lii from "./Lii.astro";
+import campo from "@/assets/landing/hero-campo.jpg";
+import { t } from "@/i18n";
+
+const c = t.landing.hero;
+---
+
+<section id="hero">
+  <div class="pin">
+    <div class="shot">
+      <Foto src={campo} alt={c.imageAlt} sizes="100vw" focus="50% 48%" priority />
+      <div class="shade"></div>
+    </div>
+    <h1>
+      <span class="w w1">{c.title[0]}</span>
+      <span class="w w2">{c.title[1]}</span>
+      <span class="w w3">{c.title[2]}</span>
+    </h1>
+    <div class="mascota"><Lii /></div>
+    <p>{c.body}</p>
+  </div>
+</section>
+
+<style>
+  #hero {
+    height: 210svh;
+  }
+  #hero .shot {
+    inset: 0;
+    border-radius: 0;
+  }
+  h1 {
+    font-size: 10vw;
+  }
+  .w1 {
+    left: 4vw;
+    top: 15svh;
+  }
+  .w2 {
+    right: 4vw;
+    top: calc(15svh + 9.4vw);
+  }
+  .w3 {
+    right: 9vw;
+    bottom: 9svh;
+  }
+  .mascota {
+    position: absolute;
+    left: 3.4vw;
+    bottom: 19svh;
+    width: 9.5vw;
+  }
+  p {
+    position: absolute;
+    left: 4vw;
+    bottom: 10svh;
+    width: 22vw;
+  }
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 13.4vw;
+    }
+    .w1 {
+      left: 6vw;
+    }
+    .w2 {
+      left: 6vw;
+      right: auto;
+      top: calc(15svh + 13vw);
+    }
+    .w3 {
+      right: 6vw;
+      bottom: 20svh;
+    }
+    .mascota {
+      left: 5vw;
+      bottom: 15svh;
+      width: 24vw;
+    }
+    p {
+      left: 6vw;
+      bottom: 7svh;
+      width: 78vw;
+    }
+  }
+</style>

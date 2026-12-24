@@ -1,0 +1,120 @@
+---
+/** Escena 6: tres mensajes; la foto cambia de lado y luego llena la pantalla. */
+import Foto from "./Foto.astro";
+import manoLuz from "@/assets/landing/mano-luz.jpg";
+import manosSol from "@/assets/landing/manos-sol.jpg";
+import aves from "@/assets/landing/aves.jpg";
+import { t } from "@/i18n";
+
+const [escuche, acompane, libres] = t.landing.que.beats;
+const fotos = [
+  { src: manoLuz, alt: escuche.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
+  { src: manosSol, alt: acompane.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
+  { src: aves, alt: libres.imageAlt, sizes: "100vw", focus: "50% 88%" },
+];
+---
+
+<section id="que">
+  <div class="pin">
+    <div class="shot">
+      {fotos.map((foto) => <div class="capa"><Foto {...foto} /></div>)}
+      <div class="shade"></div>
+    </div>
+    {
+      [escuche, acompane, libres].map((beat, i) => (
+        <div class={`mensaje b${i}`}>
+          <h2>
+            {beat.title.map((line, j) => (
+              <Fragment>
+                {j > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
+          </h2>
+          <p>{beat.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  #que {
+    height: 360svh;
+  }
+  /* En celular la última foto cubre también la zona que libera la barra del navegador. */
+  #que .pin {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .shot {
+    left: 4vw;
+    top: 13svh;
+    width: 44vw;
+    height: 78svh;
+  }
+  .capa {
+    position: absolute;
+    inset: 0;
+  }
+  #que .shade {
+    opacity: 0;
+    background: rgb(12 8 26 / 0.56);
+  }
+  .mensaje {
+    position: absolute;
+  }
+  h2 {
+    margin-bottom: 28px;
+    font-size: 9.6vw;
+  }
+  p {
+    max-width: 28vw;
+  }
+  .b0 {
+    left: 52vw;
+    bottom: 12svh;
+  }
+  .b1 {
+    left: 4vw;
+    top: 18svh;
+  }
+  .b2 {
+    left: 0;
+    right: 0;
+    top: 36svh;
+    text-align: center;
+  }
+  .b2 h2 {
+    font-size: 10vw;
+  }
+  .b2 p {
+    margin: 0 auto;
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    #que .shade {
+      background: rgb(12 8 26 / 0.66);
+    }
+    h2,
+    .b2 h2 {
+      font-size: 15vw;
+    }
+    h2 {
+      margin-bottom: 16px;
+    }
+    p {
+      max-width: none;
+    }
+    .b0,
+    .b1 {
+      left: 6vw;
+      right: 6vw;
+      top: auto;
+      bottom: 7svh;
+    }
+    .b2 p {
+      padding: 0 10vw;
+    }
+  }
+</style>

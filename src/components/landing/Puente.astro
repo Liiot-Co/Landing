@@ -1,0 +1,75 @@
+---
+/** Escena 5: la foto crece y separa las dos mitades de la frase; el trazo cruza. */
+import Foto from "./Foto.astro";
+import manos from "@/assets/landing/manos-puente.jpg";
+import { t } from "@/i18n";
+
+const c = t.landing.puente;
+---
+
+<section id="puente">
+  <div class="pin">
+    <div class="shot">
+      <Foto src={manos} alt={c.imageAlt} sizes="(max-width: 760px) 88vw, 34vw" />
+    </div>
+    <svg class="tz" stroke-width="4" aria-hidden="true"><path pathLength="1" d=""></path></svg>
+    <h2>
+      <span class="w p1">{c.title[0][0]}<br />{c.title[0][1]}</span>
+      <span class="w p2">{c.title[1][0]}<br />{c.title[1][1]}</span>
+    </h2>
+    <p>{c.body}</p>
+  </div>
+</section>
+
+<style>
+  #puente {
+    height: 210svh;
+  }
+  .shot {
+    left: 33vw;
+    top: 12svh;
+    width: 34vw;
+    height: 78svh;
+  }
+  h2 {
+    font-size: 6.1vw;
+  }
+  .p1 {
+    right: 69vw;
+    top: 20svh;
+    text-align: right;
+  }
+  .p2 {
+    left: 69vw;
+    bottom: 24svh;
+  }
+  p {
+    position: absolute;
+    left: 69.4vw;
+    bottom: 13svh;
+    width: 22vw;
+  }
+  @media (max-width: 760px) {
+    h2 {
+      font-size: 14vw;
+    }
+    .p1 {
+      left: 6vw;
+      right: auto;
+      top: 12svh;
+      text-align: left;
+    }
+    .p2 {
+      left: auto;
+      right: 6vw;
+      bottom: 15svh;
+      text-align: right;
+    }
+    p {
+      left: 6vw;
+      bottom: 7svh;
+      width: 88vw;
+      text-align: right;
+    }
+  }
+</style>

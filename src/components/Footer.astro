@@ -1,83 +1,102 @@
 ---
-/**
- * Footer — cierre limpio. Solo el logo (mediano), sin wordmark gigante.
- * Fuente: vault §8.
- */
+/** Pie: contacto, redes y legales. Sin logo: el cierre ya termina en el isotipo. */
 import { Linkedin, Instagram } from "lucide-astro";
-import LiiotMark from "@/components/ui/LiiotMarkAnimated.astro";
 import { LIIOT_EMAIL, LIIOT_INSTAGRAM_URL, LIIOT_LINKEDIN_URL } from "@/constants/contact";
 import { t } from "@/i18n";
 
-const currentYear = new Date().getFullYear();
+const c = t.footer;
+const year = String(new Date().getFullYear());
 ---
 
-<footer class="relative z-10 pt-6 pb-12 sm:pt-10 sm:pb-16">
-
-  <div class="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col items-start gap-14 sm:flex-row sm:items-start sm:justify-between">
-      <div id="footer-mark" class="js-boop flex cursor-pointer items-center gap-3">
-        <LiiotMark class="size-10" color="white" />
-        <span class="text-3xl font-bold tracking-tight text-foreground">Liiot</span>
-      </div>
-
-      <div class="flex flex-col gap-8 sm:flex-row sm:gap-16">
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground mb-1">{t.footer.contactHeading}</p>
-          <a
-            href={`mailto:${LIIOT_EMAIL}`}
-            class="text-sm font-medium text-foreground transition-colors hover:text-accent"
-          >
-            {LIIOT_EMAIL}
-          </a>
-        </div>
-
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground mb-1">{t.footer.socialHeading}</p>
-          <div class="flex items-center gap-4">
-            <a
-              href={LIIOT_LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.footer.aria.linkedin}
-              class="text-muted-foreground transition-colors hover:text-accent"
-            >
-              <Linkedin class="size-5" />
-            </a>
-            <a
-              href={LIIOT_INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.footer.aria.instagram}
-              class="text-muted-foreground transition-colors hover:text-accent"
-            >
-              <Instagram class="size-5" />
-            </a>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-2">
-          <p class="text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground mb-1">{t.footer.legalHeading}</p>
-          <a href="#" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            {t.footer.legal.privacy}
-          </a>
-          <a href="#" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-            {t.footer.legal.terms}
-          </a>
-        </div>
+<footer class="pie">
+  <div class="columnas">
+    <p class="lema">{c.tagline}</p>
+    <div>
+      <h2>{c.contactHeading}</h2>
+      <a href={`mailto:${LIIOT_EMAIL}`}>{LIIOT_EMAIL}</a>
+    </div>
+    <div>
+      <h2>{c.socialHeading}</h2>
+      <div class="redes">
+        <a href={LIIOT_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label={c.aria.linkedin}>
+          <Linkedin size={22} aria-hidden="true" />
+        </a>
+        <a href={LIIOT_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={c.aria.instagram}>
+          <Instagram size={22} aria-hidden="true" />
+        </a>
       </div>
     </div>
-
-    <p class="mt-14 max-w-xs text-sm font-medium leading-relaxed text-muted-foreground">
-      {t.footer.tagline}
-    </p>
-
-    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
-      <p class="text-xs text-muted-foreground">
-        {t.footer.copyright.replace("{year}", String(currentYear))}
-      </p>
-      <a href="#hero" class="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
-        {t.footer.backToTop}
-      </a>
+    <div>
+      <h2>{c.legalHeading}</h2>
+      <a href="/privacidad/">{c.legal.privacy}</a>
+      <a href="/terminos/">{c.legal.terms}</a>
     </div>
   </div>
+  <div class="base">
+    <p>{c.copyright.replace("{year}", year)}</p>
+    <a href="/#hero">{c.backToTop}</a>
+  </div>
 </footer>
+
+<style>
+  .pie {
+    position: relative;
+    z-index: 1;
+    padding: 72px 4vw 32px;
+    color: var(--nota);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .columnas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px 64px;
+  }
+  .lema {
+    max-width: 300px;
+    color: var(--texto);
+  }
+  h2 {
+    margin: 0 0 6px;
+    color: var(--claro);
+    font-family: var(--titular);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 8px;
+    color: var(--nota);
+  }
+  a:hover {
+    color: var(--trazo);
+  }
+  .redes {
+    display: flex;
+    margin-left: -11px;
+  }
+  .redes a {
+    justify-content: center;
+    min-width: 44px;
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 32px;
+    margin-top: 48px;
+    font-size: 15px;
+  }
+  @media (max-width: 760px) {
+    .pie {
+      padding: 56px 6vw 28px;
+    }
+    .columnas {
+      flex-direction: column;
+    }
+  }
+</style>

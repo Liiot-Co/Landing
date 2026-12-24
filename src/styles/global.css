@@ -21,6 +21,15 @@
   font-style: normal;
 }
 
+/* Titulares de la landing y páginas legales. Licencia SIL OFL 1.1. */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque-variable.woff2') format('woff2');
+  font-weight: 500 800;
+  font-display: swap;
+  font-style: normal;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
@@ -233,10 +242,6 @@ body {
   }
 
   html {
-    /* Sin scroll-behavior: smooth a propósito — pelea con el pin de
-       ScrollTrigger en OurStory.astro: el navegador anima su propia
-       corrección de posición al fijar la sección, y eso se ve como un salto
-       justo al entrar al modo cinematográfico. */
     /* scroll-padding aligns in-view sections with the fixed nav when using #anchors */
     scroll-padding-top: 5.5rem;
     scrollbar-gutter: stable;

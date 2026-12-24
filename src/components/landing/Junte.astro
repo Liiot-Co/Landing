@@ -1,0 +1,66 @@
+---
+/** Escena 7: la foto del grupo crece hasta llenar la pantalla. */
+import Foto from "./Foto.astro";
+import grupo from "@/assets/landing/grupo.jpg";
+import { t } from "@/i18n";
+
+const c = t.landing.junte;
+---
+
+<section id="junte">
+  <div class="pin">
+    <div class="shot">
+      <Foto src={grupo} alt={c.imageAlt} sizes="100vw" focus="50% 12%" />
+      <div class="shade"></div>
+    </div>
+    <h2>{c.title}</h2>
+    <p>{c.body}</p>
+  </div>
+</section>
+
+<style>
+  #junte {
+    height: 210svh;
+  }
+  #junte .pin {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  #junte .shot {
+    inset: 0;
+    border-radius: 0;
+  }
+  #junte .shade {
+    background: linear-gradient(rgb(12 8 26 / 0.1) 40%, rgb(12 8 26 / 0.8) 82%);
+  }
+  h2 {
+    position: absolute;
+    left: 4vw;
+    bottom: 9svh;
+    font-size: 10.6vw;
+  }
+  p {
+    position: absolute;
+    right: 3.5vw;
+    bottom: 10svh;
+    width: 18vw;
+    color: #fff;
+  }
+  @media (max-width: 760px) {
+    #junte .shade {
+      background: linear-gradient(rgb(12 8 26 / 0.1) 30%, rgb(12 8 26 / 0.82) 66%);
+    }
+    h2 {
+      left: 6vw;
+      right: 6vw;
+      bottom: 17svh;
+      font-size: 18vw;
+    }
+    p {
+      left: 6vw;
+      right: 6vw;
+      bottom: 7svh;
+      width: auto;
+    }
+  }
+</style>

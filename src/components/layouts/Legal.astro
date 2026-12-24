@@ -1,0 +1,94 @@
+---
+/** Página legal: título, fecha y secciones desde `t.legal`. Textos provisionales. */
+import "@/styles/landing.css";
+import Layout from "@/components/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { LIIOT_EMAIL } from "@/constants/contact";
+import { t } from "@/i18n";
+
+interface Section {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+}
+interface Props {
+  doc: { metaTitle: string; metaDescription: string; title: string; sections: Section[] };
+}
+
+const { doc } = Astro.props;
+---
+
+<Layout title={doc.metaTitle} description={doc.metaDescription} noindex>
+  <Navbar />
+  <main class="legal">
+    <h1>{doc.title}</h1>
+    <p class="fecha">{t.legal.updated}<br />{t.legal.provisional}</p>
+    {
+      doc.sections.map((section) => (
+        <section>
+          <h2>{section.title}</h2>
+          {section.items && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+          {section.paragraphs?.map((text) => {
+            const [before, after] = text.split("{email}");
+            return (
+              <p>{before}{after !== undefined && <a href={`mailto:${LIIOT_EMAIL}`}>{LIIOT_EMAIL}</a>}{after}</p>
+            );
+          })}
+        </section>
+      ))
+    }
+    <a class="boton" href="/">{t.legal.back}</a>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .legal {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 150px 24px 40px;
+    color: var(--texto);
+  }
+  h1 {
+    color: var(--claro);
+    font-size: clamp(44px, 8vw, 84px);
+  }
+  h2 {
+    margin: 48px 0 14px;
+    color: var(--claro);
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  p,
+  li {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  ul {
+    padding-left: 22px;
+    list-style: disc;
+  }
+  li + li,
+  ul + p {
+    margin-top: 10px;
+  }
+  .fecha {
+    margin-top: 24px;
+    color: var(--nota);
+  }
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .boton {
+    margin-top: 48px;
+  }
+</style>

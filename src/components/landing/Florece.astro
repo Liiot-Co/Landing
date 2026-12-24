@@ -1,0 +1,132 @@
+---
+/** Escena 4: mosaico escalonado con paralaje suave (`data-par` = recorrido en px). */
+import Foto from "./Foto.astro";
+import mariposa from "@/assets/landing/mariposa.jpg";
+import faroles from "@/assets/landing/faroles.jpg";
+import mujerMar from "@/assets/landing/mujer-mar.jpg";
+import vitral from "@/assets/landing/vitral.jpg";
+import { t } from "@/i18n";
+
+const c = t.landing.florece;
+---
+
+<section id="florece">
+  <figure class="ph m1" data-par="-60">
+    <Foto src={mariposa} alt={c.images.mariposa} sizes="(max-width: 760px) 52vw, 25vw" />
+  </figure>
+  <figure class="ph m2" data-par="50">
+    <Foto src={faroles} alt={c.images.faroles} sizes="(max-width: 760px) 32vw, 18vw" />
+  </figure>
+  <figure class="ph m3" data-par="-110">
+    <Foto src={mujerMar} alt={c.images.mujerMar} sizes="(max-width: 760px) 64vw, 34vw" />
+  </figure>
+  <figure class="ph m4" data-par="70">
+    <Foto src={vitral} alt={c.images.vitral} sizes="(max-width: 760px) 40vw, 27vw" />
+  </figure>
+  <h2>
+    <span class="w f1">{c.title[0]}</span>
+    <span class="w f2">{c.title[1]}</span>
+    <span class="w f3">{c.title[2]}</span>
+  </h2>
+  <p>{c.body}</p>
+</section>
+
+<style>
+  #florece {
+    height: 92vw;
+    margin: 0 0 6svh;
+  }
+  h2 {
+    font-size: 9.4vw;
+  }
+  .m1 {
+    left: 4vw;
+    top: 0;
+    width: 25vw;
+    height: 35vw;
+  }
+  .m2 {
+    left: 37vw;
+    top: 14vw;
+    width: 18vw;
+    height: 20vw;
+  }
+  .m3 {
+    right: 4vw;
+    top: 14vw;
+    width: 33vw;
+    height: 42vw;
+  }
+  .m4 {
+    left: 12vw;
+    top: 52vw;
+    width: 27vw;
+    height: 33vw;
+  }
+  .f1 {
+    left: 32vw;
+    top: 1vw;
+  }
+  .f2 {
+    left: 4vw;
+    top: 38vw;
+  }
+  .f3 {
+    right: 5vw;
+    top: 61vw;
+  }
+  p {
+    position: absolute;
+    left: 44vw;
+    top: 74vw;
+    width: 30vw;
+  }
+  @media (max-width: 760px) {
+    #florece {
+      height: 262vw;
+    }
+    h2 {
+      font-size: 13.4vw;
+    }
+    .m1 {
+      left: 6vw;
+      width: 52vw;
+      height: 66vw;
+    }
+    .m2 {
+      left: 62vw;
+      width: 32vw;
+      height: 44vw;
+    }
+    .m3 {
+      right: 6vw;
+      top: 104vw;
+      width: 64vw;
+      height: 76vw;
+    }
+    .m4 {
+      left: 6vw;
+      top: 158vw;
+      width: 40vw;
+      height: 50vw;
+    }
+    .f1 {
+      left: 6vw;
+      top: 72vw;
+    }
+    .f2 {
+      left: 6vw;
+      top: 86vw;
+    }
+    .f3 {
+      left: 6vw;
+      right: auto;
+      top: 214vw;
+    }
+    p {
+      left: 6vw;
+      top: 233vw;
+      width: 86vw;
+    }
+  }
+</style>

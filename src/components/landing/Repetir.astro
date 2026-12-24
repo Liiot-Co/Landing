@@ -1,0 +1,83 @@
+---
+/** Escena 2: filas gigantes de trabajo repetido que se cruzan y se apagan. */
+import Foto from "./Foto.astro";
+import panel from "@/assets/landing/panel-rojo.jpg";
+import { t } from "@/i18n";
+
+const c = t.landing.repetir;
+---
+
+<section id="repetir">
+  <div class="pin">
+    <div class="filas" aria-hidden="true">
+      {c.rows.map((row) => <div>{row}</div>)}
+    </div>
+    <figure class="ph">
+      <Foto src={panel} alt={c.imageAlt} sizes="(max-width: 760px) 58vw, 27vw" />
+    </figure>
+    <h2>{c.title}</h2>
+    <p>{c.body}</p>
+  </div>
+</section>
+
+<style>
+  #repetir {
+    height: 200svh;
+  }
+  .filas {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12svh 0 2svh;
+    font-family: var(--titular);
+    font-size: 19svh;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    color: #3a2a5e;
+  }
+  .ph {
+    right: 9vw;
+    top: 19svh;
+    width: 27vw;
+    height: 62svh;
+    rotate: 5deg;
+  }
+  h2 {
+    position: absolute;
+    left: 4vw;
+    bottom: 15svh;
+    width: 68vw;
+    font-size: 8.6vw;
+  }
+  p {
+    position: absolute;
+    left: 4.4vw;
+    bottom: 7svh;
+  }
+  @media (max-width: 760px) {
+    .filas {
+      font-size: 14svh;
+    }
+    .ph {
+      right: 6vw;
+      top: 13svh;
+      width: 58vw;
+      height: 38svh;
+    }
+    h2 {
+      left: 6vw;
+      bottom: 19svh;
+      width: 88vw;
+      font-size: 14vw;
+    }
+    p {
+      left: 6vw;
+      right: 6vw;
+      bottom: 9svh;
+    }
+  }
+</style>

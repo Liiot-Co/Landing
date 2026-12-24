@@ -1,0 +1,43 @@
+---
+/** Fondo continuo de la página: textura oscurecida y grano por encima de todo. */
+import Foto from "./Foto.astro";
+import textura from "@/assets/landing/textura-fondo.jpg";
+---
+
+<div class="fondo" aria-hidden="true">
+  <Foto src={textura} alt="" sizes="100vw" />
+  <div class="velo"></div>
+</div>
+<div class="grano" aria-hidden="true"></div>
+
+<style>
+  .fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100lvh;
+    overflow: hidden;
+  }
+  .fondo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .velo {
+    position: absolute;
+    inset: 0;
+    background: rgb(12 8 26 / 0.74);
+  }
+  /* Mosaico en vez de un filtro SVG a pantalla completa: se pinta una sola vez. */
+  .grano {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    opacity: 0.13;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+</style>

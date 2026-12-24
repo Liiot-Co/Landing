@@ -1,45 +1,49 @@
 ---
+import "@/styles/landing.css";
 import Layout from "@/components/layouts/Layout.astro";
 import Navbar from "@/components/Navbar.astro";
-import Hero from "@/components/Hero.astro";
-import OurStory from "@/components/OurStory.astro";
-import HowWeWork from "@/components/HowWeWork.astro";
-import Portfolio from "@/components/Portfolio.astro";
-import TrustedBy from "@/components/TrustedBy.astro";
-import Team from "@/components/Team.astro";
-import FinalCTA from "@/components/FinalCTA.astro";
 import Footer from "@/components/Footer.astro";
-import SectionFade from "@/components/ui/SectionFade.astro";
+import Fondo from "@/components/landing/Fondo.astro";
+import Hero from "@/components/landing/Hero.astro";
+import Repetir from "@/components/landing/Repetir.astro";
+import Giro from "@/components/landing/Giro.astro";
+import Florece from "@/components/landing/Florece.astro";
+import Puente from "@/components/landing/Puente.astro";
+import Que from "@/components/landing/Que.astro";
+import Junte from "@/components/landing/Junte.astro";
+import Custom from "@/components/landing/Custom.astro";
+import Bleepy from "@/components/landing/Bleepy.astro";
+import Cierre from "@/components/landing/Cierre.astro";
 ---
 
-<Layout>
+<Layout bodyClass="">
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="/fonts/bricolage-grotesque-variable.woff2"
+    crossorigin
+  />
   <Navbar />
-  <main class="relative bg-background">
-    <Hero />
-    <OurStory />
-    <HowWeWork />
-    <Portfolio />
-    <TrustedBy />
-    <Team />
-
-    {/* Cierre de página: CTA final y footer comparten un degradado CSS estático (sin WebGL) */}
-    <div class="closing-bg relative overflow-hidden">
-      {/* Fade superior suave desde Equipo */}
-      <SectionFade position="top" color="surface-secondary" height="h-32 sm:h-52 lg:h-64" zIndex="z-[2]" />
-
-      <FinalCTA />
-      <Footer />
-    </div>
-  </main>
+  <div class="landing">
+    <Fondo />
+    <main>
+      <Hero />
+      <Repetir />
+      <Giro />
+      <Florece />
+      <Puente />
+      <Que />
+      <Junte />
+      <Custom />
+      <Bleepy />
+      <Cierre />
+    </main>
+    <Footer />
+  </div>
 </Layout>
 
-<style>
-  .closing-bg {
-    background-color: #280948;
-    background-image:
-      radial-gradient(60% 55% at 14% 10%, rgb(124 58 237 / 0.5), transparent 70%),
-      radial-gradient(55% 50% at 86% 22%, rgb(236 72 153 / 0.32), transparent 70%),
-      radial-gradient(85% 60% at 50% 108%, rgb(255 106 51 / 0.78), transparent 70%),
-      radial-gradient(40% 35% at 72% 92%, rgb(255 181 140 / 0.35), transparent 70%);
-  }
-</style>
+<script>
+  import "@/scripts/landing";
+</script>

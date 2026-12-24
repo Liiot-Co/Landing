@@ -1,0 +1,102 @@
+---
+/** Escena 9, Bleepy: collage con identidad propia, sin trazo. */
+import Foto from "./Foto.astro";
+import ojo from "@/assets/landing/bleepy-ojo.jpg";
+import tintas from "@/assets/landing/bleepy-tintas.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { t } from "@/i18n";
+
+const c = t.landing.bleepy;
+---
+
+<section id="bleepy">
+  <figure class="ph e1" data-par="-50">
+    <Foto src={ojo} alt={c.images.ojo} sizes="(max-width: 760px) 88vw, 52vw" />
+    <div class="shade"></div>
+  </figure>
+  <figure class="ph e2" data-par="90">
+    <Foto src={tintas} alt={c.images.tintas} sizes="(max-width: 760px) 44vw, 27vw" />
+  </figure>
+  <h2>{c.title}</h2>
+  <div class="texto">
+    <p>{c.body}</p>
+    <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+    <p class="note">{c.note}</p>
+  </div>
+</section>
+
+<style>
+  #bleepy {
+    height: 100svh;
+    min-height: 56vw;
+    margin-top: 16svh;
+  }
+  #bleepy .e1 {
+    right: 0;
+    top: 0;
+    width: 52vw;
+    height: 82svh;
+    border-radius: var(--radio) 0 0 var(--radio);
+  }
+  .e2 {
+    left: 4vw;
+    top: 38svh;
+    width: 25vw;
+    height: 56svh;
+  }
+  #bleepy .shade {
+    background: linear-gradient(rgb(30 12 60 / 0.62) 38%, rgb(30 12 60 / 0.12) 72%);
+  }
+  h2 {
+    position: absolute;
+    left: 16vw;
+    top: 13svh;
+    font-size: 18vw;
+  }
+  .texto {
+    position: absolute;
+    left: 33vw;
+    bottom: 5svh;
+    width: 32vw;
+    padding: 28px 30px;
+    border-radius: var(--radio);
+    background: var(--noche);
+  }
+  .boton {
+    margin: 24px 0 14px;
+  }
+  @media (max-width: 760px) {
+    #bleepy {
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0 0 12svh;
+    }
+    #bleepy .e1 {
+      position: relative;
+      width: 88vw;
+      height: 96vw;
+      margin-left: auto;
+    }
+    .e2 {
+      left: 6vw;
+      top: 62vw;
+      width: 44vw;
+      height: 56vw;
+    }
+    h2 {
+      left: 6vw;
+      top: -9vw;
+      z-index: 1;
+      font-size: 29vw;
+    }
+    .texto {
+      position: relative;
+      left: 0;
+      bottom: 0;
+      width: auto;
+      padding: 36vw 6vw 0;
+      background: none;
+    }
+  }
+</style>

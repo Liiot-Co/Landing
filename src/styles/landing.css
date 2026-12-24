@@ -1,0 +1,149 @@
+/**
+ * Base compartida por las escenas de la landing y las páginas legales.
+ * Lo propio de cada escena vive en el <style> de su componente. `:where()`
+ * mantiene baja la especificidad para que cada escena pueda ajustarla.
+ */
+html:has(.landing) {
+  scroll-padding-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+}
+
+body:has(.landing) {
+  background: var(--noche);
+}
+
+:root {
+  --noche: #0c081a;
+  --claro: #fbf9f6;
+  --texto: #efe9f7;
+  --nota: #d9d0ea;
+  --violeta: #5a228b;
+  --violeta-claro: #b48ae8;
+  --trazo: #ff6a33;
+  --durazno: #ffd6c2;
+  --tinta: #1b0a33;
+  --radio: 28px;
+  --titular: 'Bricolage Grotesque', 'Satoshi', sans-serif;
+}
+
+/* `clip` y no `hidden`: `hidden` rompería los hijos sticky. */
+.landing {
+  position: relative;
+  overflow-x: clip;
+  color: var(--claro);
+  line-height: normal;
+}
+
+.landing section {
+  position: relative;
+  z-index: 1;
+}
+
+.landing .pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+:where(.landing, .legal) :where(h1, h2) {
+  margin: 0;
+  font-family: var(--titular);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+:where(.landing, .legal) :where(p) {
+  margin: 0;
+  font-size: clamp(17px, 1.5vw, 24px);
+  line-height: 1.45;
+  color: var(--texto);
+  text-wrap: pretty;
+}
+
+.landing .w {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.landing .note {
+  font-size: 15px;
+  color: var(--nota);
+}
+
+/* Fotos: siempre marcos completos, sin máscaras ni siluetas. */
+.landing :is(.shot, .ph) {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radio);
+}
+
+.landing :is(.shot, .ph) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.landing .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(12 8 26 / 0.5), rgb(12 8 26 / 0.36) 45%, rgb(12 8 26 / 0.78));
+}
+
+/* Trazos */
+.landing .tz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--trazo);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.landing .tz path[pathLength] {
+  stroke-dasharray: 1 1.2;
+}
+
+/* #CB430F y no el naranja de marca: el blanco sobre #FF6A33 da solo 2,85:1. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #cb430f;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.boton:hover {
+  background: #b03808;
+}
+
+.boton--rosado {
+  background: #c93a57;
+}
+
+.boton--rosado:hover {
+  background: #b02f4a;
+}
+
+:is(.landing, .legal, .nav, .pie) :is(a, button):focus-visible {
+  outline: 3px solid var(--durazno);
+  outline-offset: 3px;
+}

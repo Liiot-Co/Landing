@@ -24,238 +24,174 @@
   },
   "navbar": {
     "brandAria": "Liiot — Inicio",
-    "menuToggleAria": "Abrir menú",
-    "consultingCta": "Planeamos juntos",
+    "navAria": "Navegación principal",
+    "cta": "Planeamos juntos",
     "links": [
       {
-        "name": "Por qué existimos",
-        "path": "#por-que-existimos"
+        "name": "Custom",
+        "path": "/#custom"
       },
       {
-        "name": "Cómo trabajamos",
-        "path": "#como-trabajamos"
-      },
-      {
-        "name": "Proyectos",
-        "path": "#proyectos"
-      },
-      {
-        "name": "Misión y visión",
-        "path": "#equipo"
-      },
-      {
-        "name": "Planeamos juntos",
-        "path": "#agendar"
+        "name": "Bleepy",
+        "path": "/#bleepy"
       }
     ]
   },
-  "hero": {
-    "imageAlt": "Dos mujeres saltando en la calle con energía creativa",
-    "aria": {
-      "toggleAction": "Alternar acción (click)",
-      "toggleActionTitle": "Haz click para alternar",
-      "toggleKeyword": "Alternar palabra clave (click)",
-      "toggleKeywordTitle": "Haz click para alternar palabra",
-      "toggleSuffix": "Alternar cierre (click)",
-      "toggleSuffixTitle": "Haz click para alternar",
-      "scrollDown": "Desplazarse a la siguiente sección"
+  "landing": {
+    "hero": {
+      "title": [
+        "Creemos en",
+        "la tecnología",
+        "humana."
+      ],
+      "body": "Este es el manifiesto de Liiot. Desliza para leerlo.",
+      "imageAlt": "Mujer sentada en una cerca frente a un campo al atardecer",
+      "liiAria": "Lii, la mascota de Liiot, saluda"
     },
-    "connector": "tu",
-    "prefixes": [
-      "Construimos",
-      "Diseñamos",
-      "Creamos",
-      "Impulsamos"
-    ],
-    "keywords": [
-      {
-        "text": "futuro",
-        "color": "var(--accent)"
-      },
-      {
-        "text": "negocio",
-        "color": "var(--primary-high)"
-      },
-      {
-        "text": "equipo",
-        "color": "var(--brand-pink)"
-      },
-      {
-        "text": "gente",
-        "color": "var(--brand-yellow)"
-      },
-      {
-        "text": "confianza",
-        "color": "var(--accent)"
-      },
-      {
-        "text": "propósito",
-        "color": "var(--brand-pink)"
-      }
-    ],
-    "suffixes": [
-      "contigo",
-      "a tu lado",
-      "en equipo",
-      "de verdad"
-    ],
-    "body": "Creamos tecnología que une personas, genera confianza y hace que el día a día funcione mejor.",
-    "mainCTA": "Planeamos juntos",
-    "secondCTA": "Conócenos"
-  },
-  "story": {
-    "reto": {
-      "folio": "01",
-      "title": "Sabemos",
-      "highlight": "cómo se siente",
-      "pivot": "Ahí empieza nuestro trabajo.",
-      "imageAlt": "Un escritorio vacío sin nadie detrás",
-      "imageTag": "te entendemos",
-      "scene": [
-        "Son las siete de la noche y sigues cuadrando el reporte que solo tú sabes hacer. Tu equipo trabaja duro y aun así las tareas repetidas se llevan las mejores horas de la semana. Tienes ideas para hacer crecer el negocio y casi nunca encuentras el momento de pensarlas.",
-        "Cada semana así son horas que no vuelven.",
-        "Ese cansancio dice mucho de cuánto cuidas lo que construiste."
+    "repetir": {
+      "title": "Naciste para mucho más que repetir.",
+      "body": "Así se van las horas y, con ellas, las ganas.",
+      "imageAlt": "Pantalla oscura llena de indicadores rojos",
+      "rows": [
+        "copiar pegar copiar pegar copiar pegar copiar pegar copiar pegar",
+        "perseguir repetir perseguir repetir perseguir repetir perseguir repetir perseguir repetir",
+        "volver a empezar volver a empezar volver a empezar volver a empezar volver a empezar",
+        "copiar pegar copiar pegar copiar pegar copiar pegar copiar pegar"
       ]
     },
-    "filosofia": {
-      "folio": "02",
-      "quote": "Nos mueve que tu equipo vuelva a tener tiempo para lo que importa.",
-      "subtitle": "Cada herramienta que hacemos empieza con una pregunta: ¿cuántas horas le va a devolver a tu gente? Si la respuesta no nos convence, seguimos buscando.",
-      "imageAlt1": "El equipo de Liiot revisando código juntos frente a una pantalla",
-      "imageAlt2": "Personas del equipo riendo mientras trabajan juntas",
-      "stickerCta": "Tu tiempo de vuelta"
-    }
-  },
-  "howWeWork": {
-    "titleLine1": "Caminamos a tu lado",
-    "titleLine2": "desde el primer día",
-    "subtitle": "Así se ve trabajar con nosotros cada semana.",
-    "steps": [
-      {
-        "id": "understand",
-        "title": "Escuchamos primero",
-        "emotion": "Nos sentamos contigo a entender qué le quita tiempo a tu gente.",
-        "theme": "violet",
-        "textColor": "light",
-        "rotation": "-2deg",
-        "points": [
-          {
-            "icon": "HeartHandshake",
-            "text": "Entendemos el idioma de tu negocio"
-          },
-          {
-            "icon": "Sparkles",
-            "text": "Partimos de lo que vive tu equipo cada día"
-          }
-        ]
-      },
-      {
-        "id": "build",
-        "title": "Construimos juntos",
-        "emotion": "Cada semana ves algo funcionando y decides con nosotros el siguiente paso.",
-        "theme": "orange",
-        "textColor": "dark",
-        "rotation": "2deg",
-        "points": [
-          {
-            "icon": "Zap",
-            "text": "Pruebas cada avance con tu equipo real"
-          },
-          {
-            "icon": "Users",
-            "text": "Decides las prioridades con nosotros"
-          }
-        ]
-      },
-      {
-        "id": "grow",
-        "title": "Crecemos juntos",
-        "emotion": "Seguimos contigo después del lanzamiento para que la herramienta crezca al ritmo de tu negocio.",
-        "theme": "pink",
-        "textColor": "light",
-        "rotation": "-2deg",
-        "points": [
-          {
-            "icon": "TrendingUp",
-            "text": "Medimos cuánto tiempo le devuelve a tu equipo"
-          },
-          {
-            "icon": "Sprout",
-            "text": "Ajustamos según lo que tu gente usa"
-          }
-        ]
+    "florece": {
+      "title": [
+        "Lo que te hace",
+        "único florece",
+        "con tiempo."
+      ],
+      "body": "Tu criterio, tu oficio, tus ganas de crear. Ahí está el valor y queremos cuidarlo.",
+      "images": {
+        "mariposa": "Mariposa naranja y violeta sobre una margarita",
+        "faroles": "Faroles encendidos colgando de un árbol",
+        "mujerMar": "Mujer de espaldas mirando el sol sobre el mar",
+        "vitral": "Vitral con luces de colores"
       }
-    ],
-    "cta": {
-      "text": "¿Te imaginas a tu equipo con más tiempo?",
-      "button": "Planeamos juntos"
-    }
-  },
-  "portfolio": {
-    "title": "Qué hemos logrado",
-    "subtitle": "Lo que hemos construido para que los equipos disfruten de sus herramientas.",
-    "aria": {
-      "prev": "Proyecto anterior",
-      "next": "Siguiente proyecto",
-      "region": "Carrusel Qué hemos logrado",
-      "goToSlide": "Ir al slide"
     },
-    "projects": {
-      "liiot-custom": {
-        "title": "Liiot Custom",
-        "subtitle": "Herramientas a medida",
-        "description": "Automatizamos la seguridad laboral para que cuidar a cada trabajador sea parte natural del día.",
-        "imageAlt": "Liiot Custom — Herramienta a medida",
-        "ctaText": "Quiero algo así para mi"
-      },
-      "bleepy": {
-        "title": "Bleepy",
-        "subtitle": "Plataforma de creadores y empresas · Próximamente",
-        "description": "Conectamos marcas con creadores que cuentan su historia con voz propia.",
-        "imageAlt": "Bleepy — Plataforma de creadores y marcas",
-        "ctaText": "Cuéntanos si te interesa"
+    "puente": {
+      "title": [
+        [
+          "La",
+          "tecnología"
+        ],
+        [
+          "es el",
+          "puente."
+        ]
+      ],
+      "body": "Tú decides a dónde quieres cruzar.",
+      "imageAlt": "Dos manos en violeta y naranja con una luz entre ellas"
+    },
+    "que": {
+      "beats": [
+        {
+          "title": [
+            "Que",
+            "escuche."
+          ],
+          "body": "Que aprenda cómo trabajas antes de proponer nada.",
+          "imageAlt": "Mano abierta con una luz en la palma"
+        },
+        {
+          "title": [
+            "Que",
+            "acompañe."
+          ],
+          "body": "Que siga tu ritmo y se quede a tu lado cuando cambie el camino.",
+          "imageAlt": "Una mano de luz y una mano humana alrededor de un sol"
+        },
+        {
+          "title": [
+            "Que nos haga libres."
+          ],
+          "body": "Para elegir en qué poner la vida.",
+          "imageAlt": "Aves volando entre nubes"
+        }
+      ]
+    },
+    "junte": {
+      "title": "Y que nos junte.",
+      "body": "Porque una vida mejor se construye en comunidad.",
+      "imageAlt": "Grupo de amigas riendo"
+    },
+    "custom": {
+      "title": [
+        "Liiot",
+        "Custom"
+      ],
+      "body": "Para empresas. Escuchamos cómo trabaja tu negocio, automatizamos lo repetido y enseñamos a tu equipo a usarlo.",
+      "cta": "Agenda un diagnóstico",
+      "report": {
+        "title": "Reporte semanal",
+        "status": "Listo para revisar",
+        "note": "Ejemplo ilustrativo",
+        "items": [
+          {
+            "before": "Reporte_final_v7.xlsx",
+            "after": "Datos reunidos"
+          },
+          {
+            "before": "Foto de la firma",
+            "after": "Firma registrada"
+          },
+          {
+            "before": "¿Quién lo aprobó?",
+            "after": "Aprobación confirmada"
+          },
+          {
+            "before": "Audio de 2:14",
+            "after": "Nota transcrita"
+          },
+          {
+            "before": "Correo sin responder",
+            "after": "Respuesta enviada"
+          }
+        ]
       }
+    },
+    "bleepy": {
+      "title": "Bleepy",
+      "body": "Para marcas y creadores. Los unimos por recomendación para contar historias que le importen a su gente.",
+      "cta": "Cuéntanos si te interesa",
+      "note": "Próximamente",
+      "images": {
+        "ojo": "Primer plano de un ojo con reflejos de colores",
+        "tintas": "Mesa de trabajo de un creador con tintas y pinceles"
+      }
+    },
+    "cierre": {
+      "title": [
+        "Hecho",
+        "para vivir",
+        "mejor."
+      ],
+      "body": "Trabajemos una mejor vida, juntos.",
+      "cta": "Planeamos juntos",
+      "trusted": "Confían en nosotros: Quality AV",
+      "imageAlt": "Sol ocultándose en el mar",
+      "markAria": "Liiot"
     }
-  },
-  "trustedBy": {
-    "label": "Confían en nosotros",
-    "clients": [
-      { "name": "Quality AV", "detail": "Plataforma SST" }
-    ]
   },
   "team": {
-    "mission": {
-      "title": "Misión",
-      "text": "Convertimos la tecnología en una fuerza que potencia a las personas. Transformamos la complejidad técnica en soluciones simples y elegantes que siguen el ritmo de cada equipo, para que las organizaciones liberen todo su potencial y quienes las integran trabajen con más tiempo, energía y propósito."
-    },
-    "vision": {
-      "title": "Visión",
-      "text": "Para 2032, seremos la empresa latinoamericana que lidera la tecnología del bienestar. Desde Colombia, acompañaremos a miles de equipos en la región con herramientas que elevan la manera de trabajar y demuestran que una empresa puede crecer mientras sus personas florecen."
-    },
-    "orbitAria": "Equipo fundador de Liiot",
     "members": {
       "dana": {
         "name": "Dana Sofia Sánchez",
-        "role": "CEO",
-        "photoAlt": "Retrato de Dana Sofia Sánchez"
+        "role": "CEO"
       },
       "david": {
         "name": "David Ocaño",
-        "role": "CCO",
-        "photoAlt": "Retrato de David Ocaño"
+        "role": "CCO"
       },
       "jean": {
         "name": "Jean Pierre Ortiz",
-        "role": "CTO",
-        "photoAlt": "Retrato de Jean Pierre Ortiz"
+        "role": "CTO"
       }
     }
-  },
-  "finalCta": {
-    "titleHighlight": "Empieza a recuperar",
-    "titleSuffix": "las horas de tu equipo",
-    "subtitle": "Imagina tu próxima semana con esas horas de vuelta. Cuéntanos qué te quita tiempo y te mostramos por dónde empezar.",
-    "cta": "Planeamos juntos"
   },
   "footer": {
     "contactHeading": "Contacto",
@@ -269,9 +205,144 @@
       "privacy": "Privacidad",
       "terms": "Términos"
     },
-    "tagline": "Software a medida para que tu equipo recupere sus horas.",
     "copyright": "© {year} Liiot. Todos los derechos reservados.",
-    "backToTop": "Volver arriba ↑"
+    "backToTop": "Volver arriba ↑",
+    "tagline": "Software a medida para que tu equipo recupere sus horas."
+  },
+  "legal": {
+    "updated": "Última actualización: 23 de diciembre de 2026",
+    "provisional": "Versión provisional. Estamos preparando el texto definitivo.",
+    "back": "Volver al inicio",
+    "privacy": {
+      "metaTitle": "Política de privacidad — Liiot",
+      "metaDescription": "Cómo trata Liiot los datos personales de quienes visitan este sitio o nos escriben.",
+      "title": "Política de privacidad",
+      "sections": [
+        {
+          "title": "Quién es el responsable",
+          "paragraphs": [
+            "Liiot S.A.S. (NIT 902099363), con domicilio en Bogotá, Colombia, opera este sitio y es la responsable del tratamiento de tus datos personales. Para consultas y para ejercer tus derechos escribe a {email}."
+          ]
+        },
+        {
+          "title": "Qué datos recogemos",
+          "items": [
+            "Contacto: los datos que decides compartir cuando nos escribes por correo, como tu nombre, tu empresa y tu mensaje.",
+            "Agenda: los datos que entregas al reservar una reunión. La reserva ocurre en Google Calendar, que los trata según su propia política.",
+            "Datos técnicos: el proveedor que aloja el sitio puede registrar información básica de cada visita, como la dirección IP y el navegador, para operarlo y protegerlo."
+          ],
+          "paragraphs": [
+            "Este sitio no tiene formularios propios ni pide crear una cuenta."
+          ]
+        },
+        {
+          "title": "Para qué los usamos",
+          "items": [
+            "Responder tus mensajes y preparar las reuniones que agendas.",
+            "Elaborar propuestas y dar seguimiento a una posible relación comercial.",
+            "Mantener el sitio disponible y seguro."
+          ]
+        },
+        {
+          "title": "Base legal",
+          "paragraphs": [
+            "Tratamos tus datos conforme a la Ley 1581 de 2012 (régimen de protección de datos personales o «habeas data») y sus decretos reglamentarios. La base es tu autorización, que puedes retirar en cualquier momento."
+          ]
+        },
+        {
+          "title": "Con quién los compartimos",
+          "paragraphs": [
+            "Usamos proveedores de alojamiento, correo y calendario que tratan datos para prestarnos su servicio. No vendemos tus datos. Podemos entregarlos a una autoridad cuando la ley lo exija."
+          ]
+        },
+        {
+          "title": "Cuánto tiempo los conservamos",
+          "paragraphs": [
+            "Los conservamos mientras sean necesarios para atender tu solicitud o la relación comercial, y durante los plazos que exija la ley. Puedes pedir que los eliminemos antes."
+          ]
+        },
+        {
+          "title": "Tus derechos",
+          "paragraphs": [
+            "Puedes conocer, actualizar y rectificar tus datos; pedir prueba de la autorización; saber cómo los usamos; revocar la autorización y solicitar la supresión; y presentar quejas ante la Superintendencia de Industria y Comercio. Escribe a {email} para ejercerlos."
+          ]
+        },
+        {
+          "title": "Otros productos",
+          "paragraphs": [
+            "Bleepy y los sistemas que desarrollamos para clientes pueden tener su propia política de privacidad, que aplica a esos servicios."
+          ]
+        },
+        {
+          "title": "Cambios a esta política",
+          "paragraphs": [
+            "Publicaremos aquí cualquier cambio. La fecha de arriba indica la última versión."
+          ]
+        },
+        {
+          "title": "Contacto",
+          "paragraphs": [
+            "Liiot S.A.S. · Bogotá, Colombia · {email}"
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "metaTitle": "Términos de uso — Liiot",
+      "metaDescription": "Condiciones de uso del sitio web de Liiot.",
+      "title": "Términos de uso",
+      "sections": [
+        {
+          "title": "El sitio",
+          "paragraphs": [
+            "Este sitio es operado por Liiot S.A.S. (NIT 902099363). Presenta quiénes somos y nuestros productos, Liiot Custom y Bleepy, y te permite contactarnos o agendar una reunión."
+          ]
+        },
+        {
+          "title": "Alcance de la información",
+          "paragraphs": [
+            "El contenido es informativo y no constituye una oferta comercial. Los ejemplos señalados como ilustrativos no representan resultados de un cliente. Las condiciones de cada proyecto se acuerdan por escrito."
+          ]
+        },
+        {
+          "title": "Uso aceptable",
+          "items": [
+            "No uses el sitio para fines ilegales ni para suplantar a otras personas o empresas.",
+            "No intentes afectar su funcionamiento, saturarlo ni acceder a sistemas sin autorización."
+          ]
+        },
+        {
+          "title": "Propiedad intelectual",
+          "paragraphs": [
+            "La marca Liiot, los textos y el diseño del sitio pertenecen a Liiot S.A.S. Los materiales de terceros pertenecen a sus respectivos titulares. No los reproduzcas sin autorización, salvo lo que permita la ley."
+          ]
+        },
+        {
+          "title": "Enlaces a terceros",
+          "paragraphs": [
+            "El sitio enlaza a servicios como Google Calendar, LinkedIn e Instagram. Cada uno tiene sus propios términos y políticas."
+          ]
+        },
+        {
+          "title": "Límite de responsabilidad",
+          "paragraphs": [
+            "El sitio se ofrece «tal cual». En lo permitido por la ley, Liiot S.A.S. no responde por daños indirectos derivados de su uso ni por la disponibilidad de servicios de terceros."
+          ]
+        },
+        {
+          "title": "Ley aplicable",
+          "paragraphs": [
+            "Estos términos se rigen por las leyes de Colombia. Las controversias se someten a sus jueces competentes."
+          ]
+        },
+        {
+          "title": "Contacto",
+          "paragraphs": [
+            "Liiot S.A.S. · Bogotá, Colombia · {email}"
+          ]
+        }
+      ]
+    }
   },
   "notFound": {
     "metaTitle": "Página no encontrada — Liiot",

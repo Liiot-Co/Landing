@@ -1,0 +1,152 @@
+---
+/**
+ * Escena 10: la línea recorre la frase, se recoge y traza el isotipo.
+ * Al final queda solo el logo. El recorrido se calcula en `cierre.ts`.
+ */
+import Foto from "./Foto.astro";
+import atardecer from "@/assets/landing/cierre-atardecer.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { ISOTIPO_PATHS } from "@/constants/isotipo";
+import { t } from "@/i18n";
+
+const c = t.landing.cierre;
+---
+
+<section id="agendar">
+  <div class="marco">
+    <Foto src={atardecer} alt={c.imageAlt} sizes="122vw" />
+    <div class="shade"></div>
+    <svg class="tz linea" aria-hidden="true"><path pathLength="1" d=""></path></svg>
+    <svg class="tz firma" viewBox="10 0 28 48" role="img" aria-label={c.markAria}>
+      {ISOTIPO_PATHS.map((d) => <path pathLength="1" d={d} />)}
+    </svg>
+    <h2>
+      <span class="w z1">{c.title[0]}</span>
+      <span class="w z2">{c.title[1]}</span>
+      <span class="w z3">{c.title[2]}</span>
+    </h2>
+    <div class="accion">
+      <p>{c.body}</p>
+      <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+    </div>
+    <p class="note confian">{c.trusted}</p>
+  </div>
+</section>
+
+<style>
+  #agendar {
+    height: 238svh;
+    padding: 18svh 1.2vw 1.2vw;
+  }
+  .marco {
+    position: sticky;
+    top: 1.2vw;
+    height: calc(100svh - 2.4vw);
+    overflow: hidden;
+    border-radius: var(--radio);
+  }
+  .marco > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transform: scale(1.22);
+    transform-origin: 0 75%;
+  }
+  #agendar .shade {
+    background: linear-gradient(rgb(58 14 72 / 0.46) 50%, rgb(20 8 36 / 0.82));
+  }
+  #agendar .linea {
+    stroke: var(--durazno);
+    stroke-width: 5;
+  }
+  #agendar .firma {
+    inset: auto;
+    left: 3.2vw;
+    bottom: 5svh;
+    width: 64px;
+    height: 110px;
+    fill: var(--durazno);
+    stroke: var(--durazno);
+    stroke-width: 1.5;
+  }
+  h2 {
+    font-size: 14vw;
+  }
+  .w {
+    transition: opacity 0.4s;
+  }
+  .z1 {
+    left: 3vw;
+    top: 12svh;
+  }
+  .z2 {
+    right: 3vw;
+    top: calc(12svh + 12.4vw);
+  }
+  .z3 {
+    left: 12vw;
+    top: calc(12svh + 24.8vw);
+  }
+  .accion {
+    position: absolute;
+    right: 4vw;
+    bottom: 7svh;
+    width: 24vw;
+  }
+  .boton {
+    margin-top: 20px;
+  }
+  .confian {
+    position: absolute;
+    left: calc(3.2vw + 92px);
+    bottom: 5svh;
+    width: 210px;
+  }
+  @media (max-width: 760px) {
+    #agendar {
+      height: 224svh;
+      padding-top: 4svh;
+    }
+    #agendar .linea {
+      stroke-width: 3.5;
+    }
+    #agendar .firma {
+      left: 5vw;
+      width: 44px;
+      height: 76px;
+    }
+    h2 {
+      font-size: 17vw;
+    }
+    .z1 {
+      left: 5vw;
+    }
+    .z2 {
+      right: 5vw;
+      top: calc(12svh + 18vw);
+    }
+    .z3 {
+      left: 5vw;
+      top: calc(12svh + 36vw);
+    }
+    .accion {
+      left: calc(5vw + 64px);
+      right: 5vw;
+      bottom: 18svh;
+      width: auto;
+    }
+    .confian {
+      left: calc(5vw + 64px);
+      right: 5vw;
+      width: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .w {
+      transition: none;
+    }
+  }
+</style>

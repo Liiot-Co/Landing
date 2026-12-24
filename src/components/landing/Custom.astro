@@ -1,0 +1,182 @@
+---
+/** Escena 8, Liiot Custom: archivos sueltos se ordenan en un reporte. */
+import Foto from "./Foto.astro";
+import textura from "@/assets/landing/textura-custom.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { t } from "@/i18n";
+
+const c = t.landing.custom;
+---
+
+<section id="custom">
+  {/* Ancla del sitio anterior */}
+  <span id="proyectos" class="ancla"></span>
+  <div class="pin">
+    <div class="texto">
+      <h2>{c.title[0]}<br />{c.title[1]}</h2>
+      <p>{c.body}</p>
+      <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+    </div>
+    <div class="demo">
+      <Foto src={textura} alt="" sizes="(max-width: 760px) 92vw, 54vw" />
+      <div class="reporte">
+        <b>{c.report.title}</b>
+        <span>{c.report.status}</span>
+      </div>
+      <svg class="tz" stroke-width="3.5" aria-hidden="true"><path d=""></path></svg>
+      {
+        c.report.items.map((item, i) => (
+          <div class="ficha" style={`top:${25 + i * 11}%`}>
+            <i />
+            <span class="antes">{item.before}</span>
+            <span class="despues">{item.after}</span>
+          </div>
+        ))
+      }
+      <small>{c.report.note}</small>
+    </div>
+  </div>
+</section>
+
+<style>
+  #custom {
+    height: 230svh;
+  }
+  .ancla {
+    position: absolute;
+    top: 0;
+  }
+  .texto {
+    position: absolute;
+    left: 4vw;
+    top: 18svh;
+    width: 32vw;
+  }
+  h2 {
+    margin-bottom: 30px;
+    font-size: 8vw;
+  }
+  p {
+    margin-bottom: 30px;
+  }
+  .demo {
+    position: absolute;
+    right: 4vw;
+    top: 13svh;
+    width: 54vw;
+    height: 80svh;
+    overflow: hidden;
+    border-radius: var(--radio);
+    container-type: size;
+  }
+  .demo > :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reporte {
+    position: absolute;
+    left: 17%;
+    top: 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 66%;
+    height: 76%;
+    padding: 26px 28px;
+    border-radius: 24px;
+    background: var(--claro);
+    color: var(--tinta);
+    font-size: 22px;
+  }
+  .reporte span {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--violeta);
+  }
+  .ficha {
+    position: absolute;
+    left: 21%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 58%;
+    height: 9.4cqh;
+    padding: 0 20px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--tinta);
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgb(27 10 51 / 0.18);
+  }
+  .ficha i {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50% 50% 1px 50%;
+    background: #e04b66;
+  }
+  .despues {
+    position: absolute;
+    left: 44px;
+    opacity: 0;
+  }
+  small {
+    position: absolute;
+    left: 24px;
+    bottom: 18px;
+    font-size: 14px;
+    color: var(--claro);
+  }
+  /* Tabletas: el panel es angosto y el texto de las fichas no cabía. */
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .ficha {
+      gap: 8px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .despues {
+      left: 32px;
+    }
+  }
+  @media (max-width: 760px) {
+    #custom {
+      height: auto;
+      padding: 12svh 0;
+    }
+    #custom .pin {
+      position: relative;
+      height: auto;
+      overflow: visible;
+    }
+    .texto {
+      position: relative;
+      left: 0;
+      top: 0;
+      width: auto;
+      padding: 0 6vw;
+    }
+    h2 {
+      font-size: 17vw;
+    }
+    .demo {
+      position: relative;
+      right: 0;
+      top: 0;
+      width: 92vw;
+      height: 112vw;
+      margin: 40px 4vw 0;
+    }
+    .reporte {
+      left: 7%;
+      width: 86%;
+      padding: 22px;
+    }
+    .ficha {
+      font-size: 15px;
+    }
+  }
+</style>

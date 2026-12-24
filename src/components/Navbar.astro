@@ -1,195 +1,92 @@
 ---
-import LiiotMark from "@/components/ui/LiiotMarkAnimated.astro";
-import { LIIOT_CALENDLY_URL } from "@/constants/contact";
+/** Menú en píldora, común a la landing y las páginas legales. */
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { ISOTIPO_PATHS } from "@/constants/isotipo";
 import { t } from "@/i18n";
 
-const navLinks = t.navbar.links;
+const c = t.navbar;
 ---
 
-<header
-  id="site-header"
-  class="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none px-3 pt-3 transition-all duration-300 sm:px-6 sm:pt-4"
->
-  <nav
-    id="site-nav"
-    class="nav-pill pointer-events-auto flex w-full max-w-7xl items-center justify-between px-4 py-2.5 transition-all duration-300 sm:px-6 sm:py-4"
-    role="navigation"
-    aria-label={t.navbar.links ? "Navegación principal" : undefined}
-  >
-    {/* Brand */}
-    <a
-      href="#hero"
-      class="group relative z-10 flex cursor-pointer items-center gap-2.5 transition-transform duration-200 hover:scale-105"
-      aria-label={t.navbar.brandAria}
-    >
-      <LiiotMark class="size-6 sm:size-8" color="violet" />
-      <span class="nav-brand-text text-base font-bold tracking-tight text-white transition-colors duration-300 sm:text-lg">Liiot</span>
+<header class="nav">
+  <nav aria-label={c.navAria}>
+    <a class="marca" href="/#hero" aria-label={c.brandAria}>
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="#B48AE8" aria-hidden="true">
+        {ISOTIPO_PATHS.map((d) => <path d={d} />)}
+      </svg>
+      Liiot
     </a>
-
-    {/* Hamburger Toggle */}
-    <button
-      id="nav-toggle"
-      class="nav-toggle-btn relative z-10 flex size-8 items-center justify-center rounded-full transition-all duration-200 hover:bg-white/10 active:scale-95 sm:size-10"
-      aria-label={t.navbar.menuToggleAria}
-      aria-expanded="false"
-      aria-controls="nav-drawer"
-    >
-      <div class="flex flex-col items-center justify-center gap-[6px]">
-        <span
-          id="nav-line-1"
-          class="nav-line block h-[1.5px] w-5 origin-center bg-white transition-all duration-300 ease-out"
-        ></span>
-        <span
-          id="nav-line-2"
-          class="nav-line block h-[1.5px] w-5 origin-center bg-white transition-all duration-300 ease-out"
-        ></span>
-      </div>
-    </button>
+    <div class="menu">
+      {c.links.map((link) => <a class="enlace" href={link.path}>{link.name}</a>)}
+      <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+    </div>
   </nav>
 </header>
 
-{/* Overlay drawer — menú pantalla completa */}
-<div
-  id="nav-drawer"
-  class="fixed inset-0 z-40 flex translate-y-[-8px] flex-col justify-center bg-background opacity-0 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-  role="menu"
-  aria-hidden="true"
->
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <ul class="flex flex-col gap-2">
-      {
-        navLinks.map((link, i) => (
-          <li>
-            <a
-              href={link.path}
-              data-nav-item
-              role="menuitem"
-              class="drawer-link block py-2 text-[12vw] font-bold leading-[1.05] tracking-tight text-foreground transition-colors duration-300 hover:text-accent sm:text-6xl lg:text-7xl"
-              style={`transition-delay:${i * 40}ms`}
-            >
-              {link.name}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-
-    <a
-      href={LIIOT_CALENDLY_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-nav-item
-      role="menuitem"
-      class="mt-12 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] text-accent"
-    >
-      {t.navbar.consultingCta}
-      <span aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
-</div>
-
 <style>
-  .nav-pill {
-    border-radius: 9999px;
-    border: 1px solid transparent;
-    background: transparent;
-    position: relative;
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  .nav {
+    position: fixed;
+    top: 20px;
+    left: 3vw;
+    right: 3vw;
+    z-index: 5;
+    line-height: normal;
   }
-
-  /* ════════════════════════════════════════════════════════════════════
-     ESTADO GLASS PILL AL HACER SCROLL (DEGRADE SUTIL LIIOT DARK MODE)
-     ════════════════════════════════════════════════════════════════════ */
-  .nav-pill.is-scrolled {
-    max-width: 36rem;
-    padding: 0.375rem 1.125rem;
-    border-radius: 9999px;
-    background: linear-gradient(
-      135deg,
-      rgba(90, 34, 139, 0.42) 0%,
-      rgba(15, 10, 26, 0.86) 48%,
-      rgba(255, 106, 51, 0.24) 100%
-    );
-    background-color: rgba(7, 4, 15, 0.8);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-      0 16px 36px -10px rgba(0, 0, 0, 0.7),
-      0 0 24px -6px rgba(90, 34, 139, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 8px 8px 24px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    background: rgb(12 8 26 / 0.74);
+    backdrop-filter: blur(16px);
   }
-
-  /* Contraste y legibilidad: texto e iconos en blanco nítido */
-  .nav-pill.is-scrolled .nav-brand-text {
-    color: #ffffff;
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    color: var(--claro);
+    font-family: var(--titular);
+    font-size: 21px;
+    font-weight: 700;
   }
-
-  .nav-pill.is-scrolled .nav-line {
-    background-color: #ffffff;
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-
-  .nav-pill.is-scrolled .nav-toggle-btn:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--claro);
+    font-size: 15px;
+    font-weight: 500;
   }
-
-  @media (min-width: 640px) {
-    .nav-pill.is-scrolled {
-      max-width: 40rem;
-      padding: 0.625rem 1.75rem;
+  .enlace:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .menu .boton {
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+  @media (max-width: 760px) {
+    .nav {
+      left: 12px;
+      right: 12px;
     }
-  }
-
-  @media (min-width: 1024px) {
-    .nav-pill.is-scrolled {
-      max-width: 44rem;
-      padding: 0.625rem 2rem;
+    nav {
+      padding-left: 16px;
+    }
+    .menu .boton {
+      display: none;
+    }
+    .enlace {
+      padding: 0 12px;
     }
   }
 </style>
-
-<script>
-  const toggle = document.getElementById("nav-toggle")!;
-  const drawer = document.getElementById("nav-drawer")!;
-  const line1 = document.getElementById("nav-line-1")!;
-  const line2 = document.getElementById("nav-line-2")!;
-  const navItems = drawer.querySelectorAll<HTMLElement>("[data-nav-item]");
-
-  let open = false;
-
-  function setDrawer(next: boolean) {
-    open = next;
-    toggle.setAttribute("aria-expanded", String(open));
-    drawer.setAttribute("aria-hidden", String(!open));
-    drawer.classList.toggle("opacity-0", !open);
-    drawer.classList.toggle("pointer-events-none", !open);
-    drawer.classList.toggle("translate-y-[-8px]", !open);
-    line1.style.transform = open ? "translateY(3px) rotate(45deg)" : "none";
-    line2.style.transform = open ? "translateY(-3px) rotate(-45deg)" : "none";
-    document.body.style.overflow = open ? "hidden" : "";
-  }
-
-  toggle.addEventListener("click", () => setDrawer(!open));
-  navItems.forEach((el) => el.addEventListener("click", () => setDrawer(false)));
-
-  // Glassmorphic pill al hacer scroll
-  function initNavScroll() {
-    const nav = document.getElementById("site-nav");
-    if (!nav) return;
-
-    const onScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      nav.classList.toggle("is-scrolled", isScrolled);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  if (document.readyState === "complete" || document.readyState === "interactive") {
-    initNavScroll();
-  } else {
-    document.addEventListener("DOMContentLoaded", initNavScroll);
-  }
-  document.addEventListener("astro:page-load", initNavScroll);
-</script>
