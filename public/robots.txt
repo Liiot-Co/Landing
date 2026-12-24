@@ -4,7 +4,6 @@ Allow: /
 
 # Sitemaps
 Sitemap: https://www.liiot.app/sitemap-index.xml
-Sitemap: https://www.liiot.app/sitemap.xml
 
 # LLM Discoverability
 # https://llmstxt.org/

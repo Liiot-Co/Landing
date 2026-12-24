@@ -4,12 +4,15 @@ console.log("--- Verifying SEO Files and Assets ---");
 
 const filesToCheck = [
   "dist/index.html",
-  "dist/sitemap.xml",
+  "dist/software-a-la-medida/index.html",
+  "dist/bleepy/index.html",
+  "dist/parrilla-de-contenido/index.html",
   "dist/sitemap-index.xml",
   "dist/robots.txt",
   "dist/llms.txt",
   "dist/llm.txt",
-  "dist/og-image.svg",
+  "dist/og-image.png",
+  "dist/apple-touch-icon.png",
 ];
 
 for (const file of filesToCheck) {

@@ -15,6 +15,10 @@ const year = String(new Date().getFullYear());
       <a href="/nosotros/">{c.about}</a>
     </div>
     <div>
+      <h2>{c.servicesHeading}</h2>
+      {c.services.map((service) => <a href={service.path}>{service.name}</a>)}
+    </div>
+    <div>
       <h2>{c.contactHeading}</h2>
       <a href={`mailto:${LIIOT_EMAIL}`}>{LIIOT_EMAIL}</a>
     </div>

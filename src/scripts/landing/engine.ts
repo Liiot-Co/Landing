@@ -119,7 +119,8 @@ export function startEngine(root: HTMLElement, scenes: Scene[]) {
 
   const measure = () => {
     frame.W = document.documentElement.clientWidth;
-    frame.H = pick(root, ".pin").clientHeight;
+    // Las páginas de servicio no tienen escenas fijas.
+    frame.H = root.querySelector(".pin")?.clientHeight ?? window.innerHeight;
     frame.visibleH = Math.max(frame.H, window.innerHeight);
     frame.mobile = narrow.matches;
     frame.still = reduced.matches;

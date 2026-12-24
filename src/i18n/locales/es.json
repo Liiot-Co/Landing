@@ -1,7 +1,7 @@
 {
   "seo": {
-    "defaultTitle": "Liiot | Construimos tu futuro contigo",
-    "defaultDescription": "Software a medida y automatización en Colombia para que tu equipo recupere tiempo y trabaje con tranquilidad.",
+    "defaultTitle": "Liiot | Tecnología humana y software a la medida",
+    "defaultDescription": "Empresa de tecnología en Bogotá. Hacemos software a la medida para empresas y Bleepy, que une marcas con creadores de contenido.",
     "ogImageAlt": "Liiot — Construimos tu futuro contigo",
     "schema": {
       "organizationDescription": "Nueva empresa de tecnología que construye un mejor futuro. Creamos software a medida, productos digitales escalables y soluciones de automatización de procesos.",
@@ -225,7 +225,22 @@
     "copyright": "© {year} Liiot. Todos los derechos reservados.",
     "backToTop": "Volver arriba ↑",
     "tagline": "Tecnología humana para vivir mejor.",
-    "about": "Conoce al equipo"
+    "about": "Conoce al equipo",
+    "servicesHeading": "Qué hacemos",
+    "services": [
+      {
+        "name": "Software a la medida",
+        "path": "/software-a-la-medida/"
+      },
+      {
+        "name": "Bleepy para marcas",
+        "path": "/bleepy/"
+      },
+      {
+        "name": "Parrilla de contenido",
+        "path": "/parrilla-de-contenido/"
+      }
+    ]
   },
   "legal": {
     "updated": "Vigente desde el 24 de diciembre de 2026",
@@ -326,7 +341,7 @@
     "cta": "Volver al inicio"
   },
   "about": {
-    "metaTitle": "Nosotros — Liiot",
+    "metaTitle": "Liiot, empresa de tecnología en Bogotá | Nosotros",
     "metaDescription": "Conoce a Liiot: nuestra misión, nuestra visión a 2032 y el equipo fundador que hace tecnología humana desde Bogotá, Colombia.",
     "hero": {
       "title": [
@@ -390,6 +405,337 @@
           "value": "Liiot Custom y Bleepy"
         }
       ]
+    }
+  },
+  "services": {
+    "custom": {
+      "metaTitle": "Software a la medida en Colombia para empresas | Liiot",
+      "metaDescription": "Desarrollo de software a la medida y automatización de procesos en Colombia. Escuchamos cómo trabaja tu equipo y ves avances cada semana.",
+      "title": [
+        "Software",
+        "a la medida",
+        "de tu equipo."
+      ],
+      "body": "Liiot Custom es desarrollo de software a la medida para empresas en Colombia. Escuchamos cómo trabaja tu negocio, automatizamos lo repetido y enseñamos a tu equipo a usarlo.",
+      "imageAlt": "Dos manos en violeta y naranja con una luz entre ellas",
+      "blocks": [
+        {
+          "title": "Qué podemos construir contigo",
+          "items": [
+            {
+              "title": "Sistemas internos",
+              "text": "Un solo lugar para lo que hoy vive en hojas de cálculo, correos y chats: pedidos, clientes, inventarios o aprobaciones."
+            },
+            {
+              "title": "Automatización de procesos",
+              "text": "Reportes que se arman solos, datos que pasan de un sistema a otro y avisos que llegan a tiempo."
+            },
+            {
+              "title": "Aplicaciones web",
+              "text": "Plataformas para tus clientes o tu equipo, desde el diseño hasta la puesta en marcha."
+            },
+            {
+              "title": "Seguridad y salud en el trabajo",
+              "text": "Software para el SG-SST: evidencias, firmas y seguimiento sin carpetas de papel."
+            },
+            {
+              "title": "Integraciones",
+              "text": "Conectamos las herramientas que ya usas para que nadie copie la misma información dos veces."
+            },
+            {
+              "title": "Acompañamiento técnico",
+              "text": "Te ayudamos a decidir qué construir, qué comprar y qué dejar como está."
+            }
+          ]
+        },
+        {
+          "title": "Cuándo vale la pena",
+          "intro": "No todo necesita software propio. Suele tener sentido cuando reconoces alguna de estas señales.",
+          "items": [
+            {
+              "title": "Tu proceso no cabe en la herramienta",
+              "text": "Pagas por un programa y aun así el trabajo importante se hace por fuera, en Excel."
+            },
+            {
+              "title": "La misma información se escribe varias veces",
+              "text": "Alguien pasa horas copiando datos de un lugar a otro y revisando errores."
+            },
+            {
+              "title": "Nadie sabe en qué va cada cosa",
+              "text": "Para responder una pregunta sencilla hay que escribirles a tres personas."
+            }
+          ]
+        }
+      ],
+      "steps": {
+        "title": "Cómo trabajamos",
+        "items": [
+          {
+            "title": "Escuchamos primero",
+            "text": "Nos sentamos contigo a entender qué le quita tiempo a tu gente."
+          },
+          {
+            "title": "Construimos juntos",
+            "text": "Cada semana ves algo funcionando y decides con nosotros el siguiente paso."
+          },
+          {
+            "title": "Crecemos juntos",
+            "text": "Seguimos contigo después del lanzamiento para que la herramienta crezca al ritmo de tu negocio."
+          }
+        ]
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "title": "¿Qué es un software a la medida?",
+            "text": "Es un programa hecho para la forma en que trabaja una empresa. A diferencia de uno genérico, se adapta a tus procesos y crece con ellos."
+          },
+          {
+            "title": "¿Cuánto cuesta un software a la medida en Colombia?",
+            "text": "Depende de lo que haga, de los sistemas que conecte y de cuántas personas lo usen. Por eso empezamos con un diagnóstico: primero entendemos el problema y después te proponemos un alcance y un precio."
+          },
+          {
+            "title": "¿Es mejor comprar un software o desarrollarlo?",
+            "text": "Si una herramienta existente resuelve tu proceso, cómprala. Desarrollar conviene cuando tu forma de trabajar es distinta o cuando ninguna herramienta conecta todo lo que usas."
+          },
+          {
+            "title": "¿Trabajan solo en Bogotá?",
+            "text": "Nuestra sede está en Bogotá y trabajamos con equipos de toda Colombia y de otros países."
+          }
+        ]
+      },
+      "closing": {
+        "title": "Cuéntanos qué les quita tiempo.",
+        "body": "Hablas directo con quien construye tu proyecto.",
+        "cta": "Agenda un diagnóstico",
+        "link": {
+          "text": "Conoce al equipo",
+          "path": "/nosotros/"
+        }
+      }
+    },
+    "bleepy": {
+      "metaTitle": "Bleepy | Creadores UGC y plan de contenido para marcas",
+      "metaDescription": "Bleepy arma el plan de contenido de tu marca con IA y la conecta con creadores de contenido y UGC que saben contarla. Un producto de Liiot.",
+      "title": [
+        "Tu marca,",
+        "contada por",
+        "creadores."
+      ],
+      "body": "Bleepy es una plataforma de marketing de contenidos. Arma con IA el plan de contenido de tu marca y la une con el creador que mejor puede contarla.",
+      "note": "Próximamente",
+      "imageAlt": "Primer plano de un ojo con reflejos de colores",
+      "blocks": [
+        {
+          "title": "Para marcas que quieren mejor contenido",
+          "items": [
+            {
+              "title": "Un plan claro cada mes",
+              "text": "Piezas, canales y referencias pensadas para tu objetivo, en una parrilla de contenido lista para trabajar."
+            },
+            {
+              "title": "Creadores que encajan",
+              "text": "Te recomendamos creadores por su trabajo y por lo que tu marca necesita contar."
+            },
+            {
+              "title": "Datos para el mes siguiente",
+              "text": "Lo que pasa con cada publicación ayuda a ajustar el plan que viene."
+            }
+          ]
+        },
+        {
+          "title": "Para creadores de contenido",
+          "intro": "Muestra tu trabajo y recibe propuestas de marcas que buscan lo que haces: video corto, fotografía, animación, ilustración o UGC."
+        }
+      ],
+      "steps": {
+        "title": "Cómo funciona",
+        "items": [
+          {
+            "title": "Cuéntanos de tu marca",
+            "text": "Una charla corta con el asistente: qué haces, para quién y cómo te ves."
+          },
+          {
+            "title": "Recibe tu plan",
+            "text": "Ideas y piezas para el mes, con su formato y su canal."
+          },
+          {
+            "title": "Elige a tu creador",
+            "text": "Miras su mejor trabajo, agendan una reunión y empiezan a crear."
+          }
+        ]
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "title": "¿Qué es UGC?",
+            "text": "UGC significa contenido generado por usuarios. En marketing también se usa para los videos y fotos que un creador hace para una marca con un estilo cercano, como lo contaría un cliente."
+          },
+          {
+            "title": "¿Un creador UGC es lo mismo que un influencer?",
+            "text": "No. A un influencer se le contrata sobre todo por su audiencia. A un creador UGC, por el contenido que hace, y la marca lo publica en sus propios canales."
+          },
+          {
+            "title": "¿Bleepy es una agencia de marketing?",
+            "text": "No. Es una plataforma que te ayuda a planear el contenido y a encontrar a la persona que lo va a crear."
+          },
+          {
+            "title": "¿Ya puedo usar Bleepy?",
+            "text": "Estamos preparando la apertura. Agenda una charla y te contamos cómo participar."
+          }
+        ]
+      },
+      "closing": {
+        "title": "Hagamos que tu marca se cuente bien.",
+        "body": "Cuéntanos qué vendes y a quién quieres llegar.",
+        "cta": "Cuéntanos si te interesa",
+        "link": {
+          "text": "Aprende a hacer una parrilla de contenido",
+          "path": "/parrilla-de-contenido/"
+        }
+      }
+    },
+    "parrilla": {
+      "metaTitle": "Parrilla de contenido: qué es, cómo hacerla y ejemplo",
+      "metaDescription": "Qué es una parrilla de contenido para redes sociales, cómo hacerla en tres pasos y un ejemplo de una semana que puedes copiar para tu marca.",
+      "title": [
+        "Cómo hacer",
+        "una parrilla",
+        "de contenido."
+      ],
+      "body": "Una parrilla de contenido es la tabla donde una marca decide qué va a publicar, cuándo, en qué canal y con qué objetivo. Sirve para dejar de improvisar cada mañana.",
+      "imageAlt": "Mesa de trabajo de un creador con tintas y pinceles",
+      "blocks": [
+        {
+          "title": "Qué debe llevar",
+          "items": [
+            {
+              "title": "Fecha y canal",
+              "text": "El día de publicación y la red: Instagram, TikTok, LinkedIn o la que use tu público."
+            },
+            {
+              "title": "Objetivo",
+              "text": "Una sola intención por pieza: que te conozcan, que confíen en ti o que te compren."
+            },
+            {
+              "title": "Tema y formato",
+              "text": "La idea en una frase y cómo se va a contar: reel, carrusel, historia o foto."
+            },
+            {
+              "title": "Texto y llamado a la acción",
+              "text": "El gancho del comienzo y lo que quieres que la persona haga al final."
+            },
+            {
+              "title": "Responsable",
+              "text": "Quién la crea, quién la aprueba y para cuándo."
+            },
+            {
+              "title": "Resultado",
+              "text": "Un espacio para anotar cómo le fue y decidir qué repetir."
+            }
+          ]
+        },
+        {
+          "title": "Ejemplo de parrilla de contenido",
+          "intro": "Una semana para una cafetería de barrio. Cambia los temas por los de tu marca y ya tienes un punto de partida.",
+          "table": {
+            "caption": "Ejemplo ilustrativo de una semana",
+            "head": [
+              "Día",
+              "Canal y formato",
+              "Objetivo",
+              "Tema",
+              "Llamado a la acción"
+            ],
+            "rows": [
+              [
+                "Lunes",
+                "Instagram, reel",
+                "Que te conozcan",
+                "Del grano a la taza en 15 segundos",
+                "Guárdalo para tu próxima visita"
+              ],
+              [
+                "Martes",
+                "Instagram, historia",
+                "Conversar",
+                "Encuesta: ¿filtrado o espresso?",
+                "Vota"
+              ],
+              [
+                "Miércoles",
+                "Instagram, carrusel",
+                "Que confíen en ti",
+                "Tres errores al preparar café en casa",
+                "Compártelo con quien madruga"
+              ],
+              [
+                "Jueves",
+                "TikTok, video de un creador",
+                "Que te conozcan",
+                "Una mañana en la cafetería, contada por un cliente",
+                "Etiqueta con quién vendrías"
+              ],
+              [
+                "Viernes",
+                "Instagram, foto",
+                "Que te compren",
+                "El postre del fin de semana",
+                "Resérvalo por mensaje"
+              ]
+            ]
+          }
+        }
+      ],
+      "steps": {
+        "title": "Cómo hacerla en tres pasos",
+        "items": [
+          {
+            "title": "Elige un objetivo para el mes",
+            "text": "Uno solo. Si todo es importante, la parrilla se llena de publicaciones sueltas."
+          },
+          {
+            "title": "Define tres o cuatro temas",
+            "text": "Los asuntos de los que tu marca puede hablar siempre, porque los conoce y a tu público le sirven."
+          },
+          {
+            "title": "Reparte, publica y mide",
+            "text": "Ubica las piezas en el calendario según el tiempo que de verdad tienes. Al cierre del mes, repite lo que funcionó."
+          }
+        ]
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "title": "¿Parrilla y calendario de contenido son lo mismo?",
+            "text": "Casi. El calendario dice cuándo se publica. La parrilla añade el objetivo, el formato, el texto y el responsable de cada pieza."
+          },
+          {
+            "title": "¿Cuántas publicaciones debe tener?",
+            "text": "Las que puedas sostener con calidad. Es mejor publicar tres piezas buenas cada semana que siete hechas a la carrera."
+          },
+          {
+            "title": "¿Con cuánta anticipación se prepara?",
+            "text": "Un mes es una buena medida: alcanza para producir con calma y deja espacio para lo que surja."
+          },
+          {
+            "title": "¿Puedo hacerla con inteligencia artificial?",
+            "text": "Sí, para proponer ideas y ordenar el mes. La voz, los datos y la decisión final deben seguir siendo de tu marca."
+          }
+        ]
+      },
+      "closing": {
+        "title": "¿Y si el plan llegara armado?",
+        "body": "Bleepy propone la parrilla de tu marca y te conecta con el creador que puede hacerla realidad.",
+        "cta": "Hablemos de tu parrilla",
+        "link": {
+          "text": "Conoce Bleepy",
+          "path": "/bleepy/"
+        }
+      }
     }
   }
 }

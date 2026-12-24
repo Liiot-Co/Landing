@@ -1,11 +1,12 @@
 {
   "redirects": [
+    { "source": "/sitemap.xml", "destination": "/sitemap-index.xml", "permanent": true },
     { "source": "/terminos", "destination": "/privacidad/", "permanent": false },
     { "source": "/terminos/", "destination": "/privacidad/", "permanent": false },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "liiot.app" }],
-      "destination": "https://www.liiot.app/:path*",
+      "destination": "https://www.liiot.app/$1",
       "permanent": true
     }
   ]

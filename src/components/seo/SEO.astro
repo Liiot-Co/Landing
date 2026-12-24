@@ -59,7 +59,8 @@ const schemaGraph = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       "name": "Liiot",
-      "legalName": "Liiot",
+      "legalName": "Liiot S.A.S.",
+      "taxID": "902099363",
       "url": `${siteUrl}/`,
       "logo": `${siteUrl}${IMAGES.seo.favicon}`,
       "image": ogImageURL,
@@ -67,6 +68,7 @@ const schemaGraph = {
       "email": LIIOT_EMAIL,
       "address": {
         "@type": "PostalAddress",
+        "addressLocality": "Bogotá",
         "addressCountry": "CO",
       },
       "sameAs": [
@@ -107,7 +109,7 @@ const schemaGraph = {
     },
     {
       "@type": "WebPage",
-      "@id": `${siteUrl}/#webpage`,
+      "@id": `${canonicalURL}#webpage`,
       "url": canonicalURL,
       "name": title,
       "description": description,
@@ -124,6 +126,7 @@ const schemaGraph = {
       "@id": `${siteUrl}/#service-custom-software`,
       "name": t.seo.schema.services.customSoftware.name,
       "serviceType": "Custom Software Development",
+      "url": `${siteUrl}/software-a-la-medida/`,
       "provider": {
         "@id": `${siteUrl}/#organization`,
       },
@@ -135,6 +138,7 @@ const schemaGraph = {
       "@id": `${siteUrl}/#service-digital-products`,
       "name": t.seo.schema.services.digitalProducts.name,
       "serviceType": "Digital Product Engineering",
+      "url": `${siteUrl}/bleepy/`,
       "provider": {
         "@id": `${siteUrl}/#organization`,
       },
@@ -180,6 +184,15 @@ const schemaGraph = {
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageURL} />
+{
+  image === IMAGES.seo.ogImage && (
+    <>
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )
+}
 <meta property="og:image:alt" content={t.seo.ogImageAlt} />
 <meta property="og:locale" content="es_CO" />
 

@@ -23,6 +23,7 @@ const SCENES: Record<string, (el: HTMLElement) => Scene> = {
   custom,
   bleepy: parallax,
   agendar: cierre,
+  servicio: parallax,
   // Página Nosotros
   nosotros: parallax,
   mision: proposito,

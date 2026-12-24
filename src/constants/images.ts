@@ -4,8 +4,10 @@
  */
 export const IMAGES = {
   seo: {
-    ogImage: "/og-image.svg",
+    /** PNG de 1200×630: las redes y WhatsApp no muestran SVG al compartir. */
+    ogImage: "/og-image.png",
     favicon: "/favicon.svg",
+    appleTouchIcon: "/apple-touch-icon.png",
   },
 } as const;
 

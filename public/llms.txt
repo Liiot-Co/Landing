@@ -13,6 +13,13 @@ Ubicación: Colombia (cobertura global)
 - **Entregas ágiles y transparentes**: Iteraciones semanales visibles con acceso directo al equipo que construye.
 - **Evolución post-lanzamiento**: El lanzamiento es el punto de partida. Aprendemos del uso real para optimizar, mantener y escalar la herramienta.
 
+## Páginas
+
+- [Software a la medida](https://www.liiot.app/software-a-la-medida/): Desarrollo de software a la medida y automatización de procesos para empresas en Colombia.
+- [Bleepy](https://www.liiot.app/bleepy/): Plan de contenido con IA y creadores de contenido para marcas.
+- [Parrilla de contenido](https://www.liiot.app/parrilla-de-contenido/): Qué es, cómo hacerla y un ejemplo.
+- [Nosotros](https://www.liiot.app/nosotros/): Misión, visión y equipo.
+
 ## Servicios Principales
 
 - [Liiot Custom - Software a Medida](https://www.liiot.app/#proyectos): Desarrollo de sistemas web y plataformas internas para optimizar operaciones complejas, reemplazar hojas de cálculo caóticas y automatizar flujos de trabajo críticos.
