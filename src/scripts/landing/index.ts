@@ -1,8 +1,8 @@
 import { startEngine, type Scene } from "./engine";
-import { bleepy } from "./bleepy";
 import { cierre } from "./cierre";
 import { custom } from "./custom";
 import { initEggs } from "./eggs";
+import { florece } from "./florece";
 import { giro } from "./giro";
 import { hero } from "./hero";
 import { junte } from "./junte";
@@ -15,12 +15,12 @@ const SCENES: Record<string, (el: HTMLElement) => Scene> = {
   hero,
   repetir,
   giro,
-  florece: parallax,
+  florece,
   puente,
   que,
   junte,
   custom,
-  bleepy,
+  bleepy: parallax,
   agendar: cierre,
 };
 

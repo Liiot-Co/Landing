@@ -1,5 +1,5 @@
 ---
-/** Escena 6: tres mensajes, tres fotos que se relevan dentro del mismo marco. */
+/** Escena 6: tres mensajes; la foto cambia de lado y luego llena la pantalla. */
 import Foto from "./Foto.astro";
 import manoLuz from "@/assets/landing/mano-luz.jpg";
 import manosSol from "@/assets/landing/manos-sol.jpg";
@@ -8,25 +8,17 @@ import { t } from "@/i18n";
 
 const [escuche, acompane, libres] = t.landing.que.beats;
 const fotos = [
-  { src: manoLuz, alt: escuche.imageAlt, sizes: "(max-width: 760px) 100vw, 64vw" },
-  { src: manosSol, alt: acompane.imageAlt, sizes: "(max-width: 760px) 100vw, 64vw" },
+  { src: manoLuz, alt: escuche.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
+  { src: manosSol, alt: acompane.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
   { src: aves, alt: libres.imageAlt, sizes: "100vw", focus: "50% 88%" },
 ];
-const lados = ["lado lado--izq", "lado", "toda"];
 ---
 
 <section id="que">
   <div class="pin">
-    <div class="cuadro" data-egg>
-      {
-        fotos.map((foto, i) => (
-          <div class={`capa c${i}`}>
-            <div class={lados[i]}>
-              <Foto {...foto} />
-            </div>
-          </div>
-        ))
-      }
+    <div class="shot" data-egg>
+      {fotos.map((foto) => <div class="capa"><Foto {...foto} /></div>)}
+      <div class="shade"></div>
       <div class="luz" aria-hidden="true"></div>
     </div>
     {
@@ -51,25 +43,23 @@ const lados = ["lado lado--izq", "lado", "toda"];
   #que {
     height: 520svh;
   }
+  /* En celular la última foto cubre también la zona que libera la barra del navegador. */
+  #que .pin {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  .shot {
+    left: 4vw;
+    top: 13svh;
+    width: 44vw;
+    height: 78svh;
+  }
   .capa {
     position: absolute;
     inset: 0;
-    background: var(--base);
   }
-  .c0 {
-    --base: #101719;
-  }
-  .c1 {
-    --base: #120e16;
-  }
-  .toda {
-    position: absolute;
-    inset: 0;
-  }
-  .toda::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  #que .shade {
+    opacity: 0;
     background: rgb(12 8 26 / 0.56);
   }
   /* Easter egg: la luz de la mano sigue al puntero. */
@@ -77,9 +67,9 @@ const lados = ["lado lado--izq", "lado", "toda"];
     position: absolute;
     left: 0;
     top: 0;
-    width: 44vmax;
-    height: 44vmax;
-    margin: -22vmax;
+    width: 32vmax;
+    height: 32vmax;
+    margin: -16vmax;
     border-radius: 50%;
     background: radial-gradient(circle, rgb(255 190 120 / 0.42), transparent 68%);
     mix-blend-mode: screen;
@@ -96,15 +86,15 @@ const lados = ["lado lado--izq", "lado", "toda"];
     font-size: calc(7 * var(--u));
   }
   p {
-    max-width: 30vw;
+    max-width: 28vw;
   }
   .b0 {
-    left: 58vw;
+    left: 48vw;
     bottom: 15svh;
   }
   .b1 {
-    left: 5vw;
-    top: 22svh;
+    left: 4vw;
+    top: 20svh;
   }
   .b2 {
     left: 0;
@@ -123,7 +113,7 @@ const lados = ["lado lado--izq", "lado", "toda"];
     #que {
       height: 360svh;
     }
-    .toda::after {
+    #que .shade {
       background: rgb(12 8 26 / 0.66);
     }
     h2,

@@ -1,5 +1,5 @@
 ---
-/** Escena 5: las manos al centro separan las dos mitades de la frase; el trazo cruza. */
+/** Escena 5: la foto crece y separa las dos mitades de la frase; el trazo cruza. */
 import Foto from "./Foto.astro";
 import manos from "@/assets/landing/manos-puente.jpg";
 import { t } from "@/i18n";
@@ -9,10 +9,8 @@ const c = t.landing.puente;
 
 <section id="puente">
   <div class="pin">
-    <div class="cuadro">
-      <div class="centro">
-        <Foto src={manos} alt={c.imageAlt} sizes="(max-width: 760px) 100vw, 46vw" />
-      </div>
+    <div class="shot" data-egg>
+      <Foto src={manos} alt={c.imageAlt} sizes="(max-width: 760px) 88vw, 34vw" />
     </div>
     <svg class="tz" stroke-width="4" aria-hidden="true"><path pathLength="1" d=""></path></svg>
     <h2>
@@ -27,19 +25,11 @@ const c = t.landing.puente;
   #puente {
     height: 210svh;
   }
-  .cuadro {
-    --base: #2b2527;
-  }
-  .centro {
-    position: absolute;
-    inset: 0 29%;
-    overflow: hidden;
-  }
-  .centro::after {
-    content: '';
-    position: absolute;
-    inset: 0 -1px;
-    background: linear-gradient(to right, var(--base), transparent 30% 70%, var(--base));
+  .shot {
+    left: 33vw;
+    top: 12svh;
+    width: 34vw;
+    height: 78svh;
   }
   h2 {
     font-size: calc(5 * var(--u));
@@ -60,12 +50,6 @@ const c = t.landing.puente;
     width: 22vw;
   }
   @media (max-width: 760px) {
-    .centro {
-      inset: 0;
-    }
-    .centro::after {
-      background: linear-gradient(var(--base) 16%, transparent 42% 56%, var(--base) 84%);
-    }
     h2 {
       font-size: 14vw;
     }

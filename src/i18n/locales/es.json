@@ -44,7 +44,7 @@
         "la tecnología",
         "humana."
       ],
-      "body": "Este es el manifiesto de Liiot. Desliza para leerlo.",
+      "scrollAria": "Bajar a la siguiente escena",
       "imageAlt": "Mujer sentada en una cerca frente a un campo al atardecer",
       "liiAria": "Saluda a Lii, la mascota de Liiot",
       "swap": [
@@ -218,7 +218,7 @@
     },
     "copyright": "© {year} Liiot. Todos los derechos reservados.",
     "backToTop": "Volver arriba ↑",
-    "tagline": "Software a medida para que tu equipo recupere sus horas."
+    "tagline": "Tecnología humana para vivir mejor."
   },
   "legal": {
     "updated": "Última actualización: 23 de diciembre de 2026",

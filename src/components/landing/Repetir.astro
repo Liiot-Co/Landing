@@ -9,33 +9,18 @@ const c = t.landing.repetir;
 
 <section id="repetir">
   <div class="pin">
-    <div class="cuadro">
-      <div class="lado" data-egg>
-        <Foto src={panel} alt={c.imageAlt} sizes="(max-width: 760px) 100vw, 64vw" focus="50% 58%" />
-      </div>
-      <div class="filas" aria-hidden="true">
-        {c.rows.map((row, i) => <div data-despierta={c.rowsAwake[i]}>{row}</div>)}
-      </div>
+    <div class="filas" aria-hidden="true">
+      {c.rows.map((row, i) => <div data-despierta={c.rowsAwake[i]}>{row}</div>)}
     </div>
+    <figure class="ph" data-egg>
+      <Foto src={panel} alt={c.imageAlt} sizes="(max-width: 760px) 58vw, 23vw" />
+    </figure>
     <h2>{c.title}</h2>
     <p>{c.body}</p>
   </div>
 </section>
 
 <style>
-  .cuadro {
-    --base: #150606;
-  }
-  .lado :global(img) {
-    transition: filter 0.6s;
-  }
-  /* Easter egg: al tocar el ojo (o copiar algo) las filas despiertan. */
-  .despierta .lado :global(img) {
-    filter: hue-rotate(255deg);
-  }
-  .despierta .filas {
-    color: #ff8a5c;
-  }
   #repetir {
     height: 220svh;
   }
@@ -52,16 +37,29 @@ const c = t.landing.repetir;
     line-height: 0.95;
     letter-spacing: -0.045em;
     white-space: nowrap;
-    color: #7a5cc4;
-    pointer-events: none;
-    mix-blend-mode: screen;
+    color: #3a2a5e;
     transition: color 0.6s;
+  }
+  .ph {
+    right: 9vw;
+    top: 20svh;
+    width: 23vw;
+    height: 56svh;
+    rotate: 5deg;
+    transition: filter 0.6s;
+  }
+  /* Easter egg: al tocar el ojo (o copiar algo) las filas despiertan. */
+  .despierta .ph {
+    filter: hue-rotate(255deg);
+  }
+  .despierta .filas {
+    color: #8a3d1c;
   }
   h2 {
     position: absolute;
     left: 4vw;
     bottom: 15svh;
-    width: calc(46 * var(--u));
+    width: calc(50 * var(--u));
     font-size: calc(6.3 * var(--u));
   }
   p {
@@ -76,9 +74,15 @@ const c = t.landing.repetir;
     .filas {
       font-size: 14svh;
     }
+    .ph {
+      right: 6vw;
+      top: 13svh;
+      width: 58vw;
+      height: 38svh;
+    }
     h2 {
       left: 6vw;
-      bottom: 17svh;
+      bottom: 19svh;
       width: 88vw;
       font-size: 14vw;
     }

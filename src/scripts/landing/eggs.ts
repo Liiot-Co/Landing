@@ -3,14 +3,14 @@
  *
  * - Hero: Lii salta; al quinto toque sale volando y dibuja su propio trazo.
  *   "humana." cambia de palabra.
- * - Hero, giro y florece: un clic en el fondo siembra una línea de luz.
+ * - Hero, giro y florece: un clic en el fondo dibuja un garabato de una sola línea.
  * - Repetir: tocar el ojo rojo, o copiar cualquier texto, despierta las filas.
  * - Florece: cada foto suelta mariposas.
  * - Puente: el trazo vibra como una cuerda.
  * - Que: la luz sigue al puntero; en la tercera foto salen aves.
  * - Junte: flash y una polaroid.
  * - Custom: las fichas se desordenan y vuelven a su sitio.
- * - Bleepy: una gota de tinta descubre la mesa del creador.
+ * - Bleepy: una gota de tinta intercambia las dos fotos.
  * - Cierre: se hace de noche.
  *
  * Con movimiento reducido solo quedan los cambios de estado, sin animación.
@@ -26,6 +26,47 @@ const BIRD = "M-14 0Q-7 -9 0 0Q7 -9 14 0";
 
 const random = (a: number, b: number) => a + Math.random() * (b - a);
 const any = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)];
+
+/** Une puntos calculados en un trazo; `t` va de 0 a 1. */
+const plot = (steps: number, at: (t: number) => [number, number]) =>
+  Array.from({ length: steps + 1 }, (_, i) => at(i / steps).map((v) => v.toFixed(1)).join(" "));
+
+const STROKES = ["#FF6A33", "#FFD6C2", "#B48AE8"];
+
+/** Figuras de una sola línea, centradas en el toque. `s` es su radio en px. */
+const DOODLES: ((s: number) => string)[] = [
+  // Flor con tallo.
+  (s) => {
+    const petals = plot(160, (t) => {
+      const a = Math.PI / 2 + t * Math.PI;
+      const r = s * 0.8 * Math.cos(5 * (a - Math.PI / 2) - Math.PI / 2);
+      return [r * Math.cos(a), r * Math.sin(a)];
+    });
+    return `M${petals.join("L")}C${s * 0.25} ${s * 0.7} ${-s * 0.3} ${s * 1.1} ${s * 0.1} ${s * 1.8}`;
+  },
+  // Rizos, como el nudo del que sale el trazo.
+  (s) =>
+    `M${plot(200, (t) => {
+      const a = t * Math.PI * 2 * 4;
+      const r = s * 0.42 * Math.sin(Math.PI * t);
+      return [(t - 0.5) * s * 3.4 - r * Math.sin(a) * 1.3, r * Math.cos(a)];
+    }).join("L")}`,
+  // Corazón.
+  (s) =>
+    `M${plot(120, (t) => {
+      const a = t * Math.PI * 2;
+      const y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
+      return [(s / 18) * 16 * Math.sin(a) ** 3, (-s / 18) * y];
+    }).join("L")}`,
+  // Sol en espiral.
+  (s) =>
+    `M${plot(260, (t) => {
+      const a = t * Math.PI * 2 * 4;
+      const rays = t > 0.75 ? 0.22 * Math.sin((t - 0.75) * 4 * Math.PI * 24) * Math.min(1, (t - 0.75) * 20) : 0;
+      const r = s * (Math.min(t / 0.75, 1) * 0.6 + rays);
+      return [r * Math.cos(a), r * Math.sin(a)];
+    }).join("L")}`,
+];
 
 export function initEggs(): () => void {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -108,31 +149,33 @@ export function initEggs(): () => void {
     }
   };
 
-  /** Línea génesis: recta, nace en el clic, cruza la escena y se disipa. */
-  const genesis = (host: HTMLElement, x: number, y: number) => {
+  /** Garabato: el trazo de la página dibuja una figura de una sola línea y se recoge. */
+  let doodles = 0;
+  const doodle = (host: HTMLElement, x: number, y: number) => {
     if (reduced.matches || host.querySelectorAll(".huevo-trazo").length >= 5) return;
+    const size = Math.min(110, host.clientWidth * 0.17);
     const svg = document.createElementNS(SVG_NS, "svg");
+    const line = document.createElementNS(SVG_NS, "path");
     svg.setAttribute("class", "huevo-trazo");
-    svg.style.stroke = any(COLORS);
-    const reach = host.clientWidth * 1.2;
-    const angle = random(-0.35, 0.35);
-    for (const side of [-1, 1]) {
-      const line = document.createElementNS(SVG_NS, "path");
-      line.setAttribute("pathLength", "1");
-      line.setAttribute(
-        "d",
-        `M${x} ${y}L${x + side * reach * Math.cos(angle)} ${y + side * reach * Math.sin(angle)}`,
-      );
-      line.style.strokeDasharray = "1 1.2";
-      svg.append(line);
-      line.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-        duration: 1100,
-        easing: "cubic-bezier(.2,.7,.2,1)",
-        fill: "both",
-      });
-    }
+    svg.style.stroke = STROKES[doodles % STROKES.length];
+    line.setAttribute("pathLength", "1");
+    line.setAttribute("d", DOODLES[doodles % DOODLES.length](size));
+    line.setAttribute("transform", `translate(${x} ${y}) rotate(${random(-14, 14)})`);
+    line.style.strokeDasharray = "1 1.2";
+    doodles += 1;
+    svg.append(line);
     host.append(svg);
-    play(svg, [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: 2500 });
+    // Se dibuja, descansa y se va por la misma punta por la que avanzaba.
+    line.animate(
+      [
+        { strokeDashoffset: 1, easing: "cubic-bezier(.45,0,.3,1)" },
+        { strokeDashoffset: 0, offset: 0.45 },
+        { strokeDashoffset: 0, offset: 0.68, easing: "cubic-bezier(.6,0,.6,1)" },
+        { strokeDashoffset: -1 },
+      ],
+      { duration: 3600, fill: "both" },
+    );
+    play(svg, [{ opacity: 1 }, { opacity: 1, offset: 0.97 }, { opacity: 0 }], { duration: 3600 });
   };
 
   const heroEl = scene("hero");
@@ -144,7 +187,7 @@ export function initEggs(): () => void {
       (_e, x, y) => {
         // Lii salta: un toque que cae justo donde estaba no cuenta como fondo.
         if (performance.now() - lastLii < 700) lii.click();
-        else genesis(pin, x, y);
+        else doodle(pin, x, y);
       },
       "[data-swap]",
     );
@@ -233,7 +276,7 @@ export function initEggs(): () => void {
   }
 
   const giroEl = scene("giro");
-  if (giroEl) onTap(giroEl, (_e, x, y) => genesis(giroEl, x, y));
+  if (giroEl) onTap(giroEl, (_e, x, y) => doodle(giroEl, x, y));
 
   const repetirEl = scene("repetir");
   if (repetirEl) {
@@ -260,7 +303,7 @@ export function initEggs(): () => void {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const photo = (e.target as Element).closest<HTMLElement>("figure");
-      if (!photo) return genesis(host, x, y);
+      if (!photo) return doodle(host, x, y);
       release(host, x, y, { d: BUTTERFLY, count: 6, colors: COLORS });
       if (reduced.matches) return;
       photo.animate([{ rotate: "0deg" }, { rotate: "-4deg" }, { rotate: "3deg" }, { rotate: "0deg" }], {
@@ -308,7 +351,7 @@ export function initEggs(): () => void {
 
   const queEl = scene("que");
   if (queEl) {
-    const frame = pick(queEl, ".cuadro");
+    const frame = pick(queEl, ".shot");
     const glow = pick(queEl, ".luz");
     const beats = pickAll(queEl, ".mensaje");
     const showing = () => beats.findIndex((beat) => Number(beat.style.opacity || 0) > 0.5);
@@ -342,13 +385,14 @@ export function initEggs(): () => void {
     const pin = pick(junteEl, ".pin");
     const photo = pick<HTMLImageElement>(junteEl, ".shot img");
     onTap(pin, (_e, x, y) => {
-      if (pin.querySelectorAll(".huevo-polaroid").length >= 3) return;
+      if (!photo.naturalWidth || pin.querySelectorAll(".huevo-polaroid").length >= 3) return;
       const print = document.createElement("div");
       print.className = "huevo-polaroid";
       print.setAttribute("aria-hidden", "true");
-      const copy = document.createElement("img");
-      copy.src = photo.currentSrc;
+      // Clon de la foto en pantalla: reutiliza la imagen ya cargada.
+      const copy = photo.cloneNode() as HTMLImageElement;
       copy.alt = "";
+      copy.loading = "eager";
       // Encuadra la zona que se tocó.
       copy.style.objectPosition = `${(x / pin.clientWidth) * 100}% ${(y / pin.clientHeight) * 60}%`;
       print.append(copy);
@@ -400,18 +444,27 @@ export function initEggs(): () => void {
 
   const bleepyEl = scene("bleepy");
   if (bleepyEl) {
-    const frame = pick(bleepyEl, ".cuadro");
-    const ink = pick(bleepyEl, ".tinta");
+    const photos = pickAll(bleepyEl, ".ph");
     let open = false;
-    onTap(frame, (_e, x, y) => {
-      // Fija el origen de la gota antes de animar el radio.
-      ink.style.transition = "none";
-      ink.style.clipPath = `circle(${open ? "150%" : "0%"} at ${x}px ${y}px)`;
-      void ink.offsetWidth;
-      ink.style.transition = "";
-      open = !open;
-      ink.style.clipPath = `circle(${open ? "150%" : "0%"} at ${x}px ${y}px)`;
-    });
+    const radius = () => (open ? "150%" : "0%");
+    for (const photo of photos) {
+      onTap(photo, (_e, x, y) => {
+        // La gota nace en el toque; en la otra foto, al centro.
+        const drops = photos.map((other) => ({
+          ink: pick(other, ".tinta"),
+          at: other === photo ? `${x}px ${y}px` : "50% 50%",
+        }));
+        // Fija el origen de la gota antes de animar el radio.
+        for (const { ink, at } of drops) {
+          ink.style.transition = "none";
+          ink.style.clipPath = `circle(${radius()} at ${at})`;
+          void ink.offsetWidth;
+          ink.style.transition = "";
+        }
+        open = !open;
+        for (const { ink, at } of drops) ink.style.clipPath = `circle(${radius()} at ${at})`;
+      });
+    }
   }
 
   const cierreEl = scene("agendar");

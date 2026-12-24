@@ -100,56 +100,6 @@ body:has(.landing) {
   background: linear-gradient(rgb(12 8 26 / 0.5), rgb(12 8 26 / 0.36) 45%, rgb(12 8 26 / 0.78));
 }
 
-/*
- * Escena-foto: un marco casi a pantalla completa con una sola imagen. Cuando la
- * foto ocupa un lado, se funde con `--base` y deja ahí el espacio para el mensaje.
- */
-.landing .cuadro {
-  position: absolute;
-  inset: 1.2vw;
-  overflow: hidden;
-  border-radius: var(--radio);
-  background: var(--base, var(--noche));
-}
-
-.landing .cuadro img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.landing .lado {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 64%;
-  overflow: hidden;
-}
-
-.landing .lado::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--base), transparent 48%);
-}
-
-.landing .lado--izq {
-  inset: 0 auto 0 0;
-}
-
-.landing .lado--izq::after {
-  background: linear-gradient(to left, var(--base), transparent 48%);
-}
-
-@media (max-width: 760px) {
-  .landing .lado {
-    width: 100%;
-  }
-  .landing .lado::after {
-    background: linear-gradient(transparent 34%, var(--base) 76%);
-  }
-}
-
 /* Trazos */
 .landing .tz {
   position: absolute;
@@ -216,8 +166,9 @@ body:has(.landing) {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke-width: 3;
+  stroke-width: 4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .landing .huevo-vuelo {

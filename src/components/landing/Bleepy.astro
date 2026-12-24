@@ -1,7 +1,7 @@
 ---
 /**
- * Escena 9, Bleepy: un ojo en primer plano, sin trazo. Al tocarlo se abre una
- * gota de tinta que descubre la mesa del creador.
+ * Escena 9, Bleepy: collage con identidad propia, sin trazo.
+ * Al tocar una foto, una gota de tinta las intercambia.
  */
 import Foto from "./Foto.astro";
 import ojo from "@/assets/landing/bleepy-ojo.jpg";
@@ -14,11 +14,15 @@ const c = t.landing.bleepy;
 
 <section id="bleepy">
   <div class="pin">
-    <div class="cuadro" data-egg>
-      <Foto src={ojo} alt={c.images.ojo} sizes="100vw" focus="50% 42%" />
-      <div class="tinta"><Foto src={tintas} alt={c.images.tintas} sizes="100vw" /></div>
+    <figure class="ph e1" data-egg data-par="-50">
+      <Foto src={ojo} alt={c.images.ojo} sizes="(max-width: 760px) 88vw, 46vw" />
+      <div class="tinta"><Foto src={tintas} alt="" sizes="(max-width: 760px) 88vw, 46vw" /></div>
       <div class="shade"></div>
-    </div>
+    </figure>
+    <figure class="ph e2" data-egg data-par="90">
+      <Foto src={tintas} alt={c.images.tintas} sizes="(max-width: 760px) 44vw, 22vw" />
+      <div class="tinta"><Foto src={ojo} alt="" sizes="(max-width: 760px) 44vw, 22vw" /></div>
+    </figure>
     <h2>{c.title}</h2>
     <div class="texto">
       <p>{c.body}</p>
@@ -31,6 +35,23 @@ const c = t.landing.bleepy;
 <style>
   #bleepy {
     height: 180svh;
+    margin-top: 16svh;
+  }
+  #bleepy .e1 {
+    right: 0;
+    top: 0;
+    width: 46vw;
+    height: 80svh;
+    border-radius: var(--radio) 0 0 var(--radio);
+  }
+  .e2 {
+    left: 4vw;
+    top: 40svh;
+    width: 22vw;
+    height: 50svh;
+  }
+  #bleepy .shade {
+    background: linear-gradient(rgb(30 12 60 / 0.62) 38%, rgb(30 12 60 / 0.12) 72%);
   }
   .tinta {
     position: absolute;
@@ -38,20 +59,17 @@ const c = t.landing.bleepy;
     clip-path: circle(0 at 50% 50%);
     transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  #bleepy .shade {
-    background: linear-gradient(to right, rgb(30 12 60 / 0.82), rgb(30 12 60 / 0.5) 45%, transparent 75%);
-  }
   h2 {
     position: absolute;
-    left: 5vw;
-    top: 17svh;
-    font-size: calc(12 * var(--u));
+    left: 16vw;
+    top: 15svh;
+    font-size: calc(12.5 * var(--u));
     pointer-events: none;
   }
   .texto {
     position: absolute;
-    left: 5vw;
-    bottom: 9svh;
+    left: 31vw;
+    bottom: 8svh;
     width: 32vw;
     padding: 28px 30px;
     border-radius: var(--radio);
@@ -60,29 +78,42 @@ const c = t.landing.bleepy;
   .boton {
     margin: 24px 0 14px;
   }
-  @media (min-width: 761px) and (max-width: 1100px) {
-    .texto {
-      width: 340px;
-    }
-  }
   @media (max-width: 760px) {
     #bleepy {
-      height: 150svh;
+      height: auto;
+      margin: 0;
+      padding: 0 0 12svh;
     }
-    #bleepy .shade {
-      background: linear-gradient(rgb(30 12 60 / 0.7), transparent 45%);
+    #bleepy .pin {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+    #bleepy .e1 {
+      position: relative;
+      width: 88vw;
+      height: 96vw;
+      margin-left: auto;
+    }
+    .e2 {
+      left: 6vw;
+      top: 62vw;
+      width: 44vw;
+      height: 56vw;
     }
     h2 {
       left: 6vw;
-      top: 13svh;
-      font-size: 25vw;
+      top: -9vw;
+      z-index: 1;
+      font-size: 29vw;
     }
     .texto {
-      left: 5vw;
-      right: 5vw;
-      bottom: 4svh;
+      position: relative;
+      left: 0;
+      bottom: 0;
       width: auto;
-      padding: 22px;
+      padding: 36vw 6vw 0;
+      background: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

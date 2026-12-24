@@ -1,5 +1,5 @@
 ---
-/** Escena 1: la foto llena la pantalla y se asienta en su marco. */
+/** Escena 1: la foto llena la pantalla y se encoge a tarjeta entre las palabras. */
 import Foto from "./Foto.astro";
 import Lii from "./Lii.astro";
 import campo from "@/assets/landing/hero-campo.jpg";
@@ -20,13 +20,18 @@ const c = t.landing.hero;
       <span class="w w3" data-egg data-swap={JSON.stringify(c.swap)}>{c.title[2]}</span>
     </h1>
     <div class="mascota"><Lii /></div>
-    <p>{c.body}</p>
+    <a class="bajar" href="#repetir" aria-label={c.scrollAria}>
+      <svg viewBox="0 0 28 44" aria-hidden="true">
+        <rect x="2" y="2" width="24" height="40" rx="12"></rect>
+        <path d="M14 12v7"></path>
+      </svg>
+    </a>
   </div>
 </section>
 
 <style>
   #hero {
-    height: 170svh;
+    height: 210svh;
   }
   #hero .shot {
     inset: 0;
@@ -50,14 +55,49 @@ const c = t.landing.hero;
   .mascota {
     position: absolute;
     left: 3.4vw;
-    bottom: 19svh;
+    bottom: 9svh;
     width: calc(8 * var(--u));
   }
-  p {
+  .bajar {
     position: absolute;
-    left: 4vw;
-    bottom: 10svh;
-    width: 22vw;
+    left: 50%;
+    bottom: 3svh;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 60px;
+    margin-left: -26px;
+    border-radius: 26px;
+  }
+  .bajar svg {
+    width: 26px;
+    fill: none;
+    stroke: var(--claro);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .bajar path {
+    stroke: var(--trazo);
+    stroke-width: 4;
+    animation: bajar 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes bajar {
+    0% {
+      transform: translateY(-3px);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(13px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bajar path {
+      animation: none;
+    }
   }
   @media (max-width: 760px) {
     h1 {
@@ -79,11 +119,6 @@ const c = t.landing.hero;
       left: 5vw;
       bottom: 15svh;
       width: 24vw;
-    }
-    p {
-      left: 6vw;
-      bottom: 7svh;
-      width: 78vw;
     }
   }
 </style>

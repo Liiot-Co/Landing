@@ -1,4 +1,4 @@
-import { draw, ease, lerp, move, pick, progress, seg, type Scene } from "./engine";
+import { draw, ease, frameBox, lerp, move, pick, progress, seg, type Scene } from "./engine";
 
 /** Trazo del puente, en px porque depende de la pantalla. `wave` lo hace vibrar como una cuerda. */
 export function bridgePath(W: number, H: number, mobile: boolean, wave = 0): string {
@@ -9,7 +9,7 @@ export function bridgePath(W: number, H: number, mobile: boolean, wave = 0): str
 }
 
 export function puente(el: HTMLElement): Scene {
-  const photo = pick(el, ".cuadro img");
+  const shot = pick(el, ".shot");
   const path = pick<SVGPathElement>(el, ".tz path");
   const left = pick(el, ".p1");
   const right = pick(el, ".p2");
@@ -20,12 +20,17 @@ export function puente(el: HTMLElement): Scene {
       path.setAttribute("d", bridgePath(W, H, mobile));
     },
     update(f, box) {
-      const { W } = f;
+      const { W, H } = f;
       const p = progress(f, box);
       const e = ease(p / 0.75);
-      photo.style.transform = f.still ? "none" : `scale(${lerp(1.22, 1.02, e)})`;
+      if (f.mobile) {
+        frameBox(shot, lerp(W * 0.38, W * 0.06, e), H * 0.31, lerp(W * 0.24, W * 0.88, e), H * 0.38, 28);
+      } else {
+        const w = lerp(W * 0.05, W * 0.34, e);
+        frameBox(shot, (W - w) / 2, lerp(H * 0.3, H * 0.12, e), w, lerp(H * 0.4, H * 0.78, e), 28);
+      }
       draw(path, f.still ? 1 : seg(p, 0.15, 0.85));
-      const gap = f.still || f.mobile ? 0 : (1 - e) * W * 0.03;
+      const gap = f.still || f.mobile ? 0 : (1 - e) * W * 0.145;
       move(left, gap, 0);
       move(right, -gap, 0);
     },
