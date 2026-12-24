@@ -11,8 +11,7 @@ const siteUrl = env.SITE_URL || process.env.SITE_URL || 'https://www.liiot.app';
 // https://astro.build/config
 export default defineConfig({
   site: siteUrl,
-  // Las páginas legales son provisionales (noindex): fuera del sitemap.
-  integrations: [sitemap({ filter: (page) => !/\/(privacidad|terminos)\/?$/.test(page) })],
+  integrations: [sitemap()],
   build: {
     inlineStylesheets: 'auto',
   },

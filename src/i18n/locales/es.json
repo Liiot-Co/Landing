@@ -127,7 +127,7 @@
       ]
     },
     "junte": {
-      "title": "Y que nos junte.",
+      "title": "Y que nos una.",
       "body": "Porque una vida mejor se construye en comunidad.",
       "imageAlt": "Grupo de amigas riendo"
     },
@@ -213,16 +213,14 @@
       "instagram": "Liiot en Instagram"
     },
     "legal": {
-      "privacy": "Privacidad",
-      "terms": "Términos"
+      "privacy": "Privacidad"
     },
     "copyright": "© {year} Liiot. Todos los derechos reservados.",
     "backToTop": "Volver arriba ↑",
     "tagline": "Tecnología humana para vivir mejor."
   },
   "legal": {
-    "updated": "Última actualización: 23 de diciembre de 2026",
-    "provisional": "Versión provisional. Estamos preparando el texto definitivo.",
+    "updated": "Vigente desde el 24 de diciembre de 2026",
     "back": "Volver al inicio",
     "privacy": {
       "metaTitle": "Política de privacidad — Liiot",
@@ -279,6 +277,12 @@
           ]
         },
         {
+          "title": "Cómo ejercerlos",
+          "paragraphs": [
+            "Escribe a {email} con tu nombre, lo que necesitas y un medio para responderte. Respondemos las consultas en un máximo de 10 días hábiles y los reclamos en un máximo de 15, que son los plazos de la Ley 1581."
+          ]
+        },
+        {
           "title": "Otros productos",
           "paragraphs": [
             "Bleepy y los sistemas que desarrollamos para clientes pueden tener su propia política de privacidad, que aplica a esos servicios."
@@ -288,62 +292,6 @@
           "title": "Cambios a esta política",
           "paragraphs": [
             "Publicaremos aquí cualquier cambio. La fecha de arriba indica la última versión."
-          ]
-        },
-        {
-          "title": "Contacto",
-          "paragraphs": [
-            "Liiot S.A.S. · Bogotá, Colombia · {email}"
-          ]
-        }
-      ]
-    },
-    "terms": {
-      "metaTitle": "Términos de uso — Liiot",
-      "metaDescription": "Condiciones de uso del sitio web de Liiot.",
-      "title": "Términos de uso",
-      "sections": [
-        {
-          "title": "El sitio",
-          "paragraphs": [
-            "Este sitio es operado por Liiot S.A.S. (NIT 902099363). Presenta quiénes somos y nuestros productos, Liiot Custom y Bleepy, y te permite contactarnos o agendar una reunión."
-          ]
-        },
-        {
-          "title": "Alcance de la información",
-          "paragraphs": [
-            "El contenido es informativo y no constituye una oferta comercial. Los ejemplos señalados como ilustrativos no representan resultados de un cliente. Las condiciones de cada proyecto se acuerdan por escrito."
-          ]
-        },
-        {
-          "title": "Uso aceptable",
-          "items": [
-            "No uses el sitio para fines ilegales ni para suplantar a otras personas o empresas.",
-            "No intentes afectar su funcionamiento, saturarlo ni acceder a sistemas sin autorización."
-          ]
-        },
-        {
-          "title": "Propiedad intelectual",
-          "paragraphs": [
-            "La marca Liiot, los textos y el diseño del sitio pertenecen a Liiot S.A.S. Los materiales de terceros pertenecen a sus respectivos titulares. No los reproduzcas sin autorización, salvo lo que permita la ley."
-          ]
-        },
-        {
-          "title": "Enlaces a terceros",
-          "paragraphs": [
-            "El sitio enlaza a servicios como Google Calendar, LinkedIn e Instagram. Cada uno tiene sus propios términos y políticas."
-          ]
-        },
-        {
-          "title": "Límite de responsabilidad",
-          "paragraphs": [
-            "El sitio se ofrece «tal cual». En lo permitido por la ley, Liiot S.A.S. no responde por daños indirectos derivados de su uso ni por la disponibilidad de servicios de terceros."
-          ]
-        },
-        {
-          "title": "Ley aplicable",
-          "paragraphs": [
-            "Estos términos se rigen por las leyes de Colombia. Las controversias se someten a sus jueces competentes."
           ]
         },
         {

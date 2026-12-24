@@ -1,5 +1,5 @@
 ---
-/** Página legal: título, fecha y secciones desde `t.legal`. Textos provisionales. */
+/** Página legal: título, fecha y secciones desde `t.legal`. */
 import "@/styles/landing.css";
 import Layout from "@/components/layouts/Layout.astro";
 import Navbar from "@/components/Navbar.astro";
@@ -19,11 +19,11 @@ interface Props {
 const { doc } = Astro.props;
 ---
 
-<Layout title={doc.metaTitle} description={doc.metaDescription} noindex>
+<Layout title={doc.metaTitle} description={doc.metaDescription}>
   <Navbar />
   <main class="legal">
     <h1>{doc.title}</h1>
-    <p class="fecha">{t.legal.updated}<br />{t.legal.provisional}</p>
+    <p class="fecha">{t.legal.updated}</p>
     {
       doc.sections.map((section) => (
         <section>

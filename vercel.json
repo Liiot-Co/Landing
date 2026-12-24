@@ -1,5 +1,7 @@
 {
   "redirects": [
+    { "source": "/terminos", "destination": "/privacidad/", "permanent": false },
+    { "source": "/terminos/", "destination": "/privacidad/", "permanent": false },
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "liiot.app" }],
