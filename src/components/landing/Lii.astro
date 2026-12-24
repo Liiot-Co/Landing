@@ -6,7 +6,7 @@
 import { t } from "@/i18n";
 ---
 
-<div class="lii" role="img" aria-label={t.landing.hero.liiAria}>
+<button type="button" class="lii" aria-label={t.landing.hero.liiAria}>
 <svg viewBox="0 0 200 200" class="cuerpo" aria-hidden="true">
 <defs>
 <filter id="lab" x="-40%" y="-40%" width="180%" height="180%">
@@ -56,10 +56,14 @@ import { t } from "@/i18n";
 </g>
 </g>
 </svg>
-</div>
+</button>
 
 <style>
   .lii {
+    display: block;
+    width: 100%;
+    border-radius: 40%;
+    cursor: pointer;
     position: relative;
   }
   svg {

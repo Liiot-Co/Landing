@@ -1,5 +1,5 @@
 ---
-/** Escena 1: la foto llena la pantalla y se encoge a tarjeta entre las palabras. */
+/** Escena 1: la foto llena la pantalla y se asienta en su marco. */
 import Foto from "./Foto.astro";
 import Lii from "./Lii.astro";
 import campo from "@/assets/landing/hero-campo.jpg";
@@ -17,7 +17,7 @@ const c = t.landing.hero;
     <h1>
       <span class="w w1">{c.title[0]}</span>
       <span class="w w2">{c.title[1]}</span>
-      <span class="w w3">{c.title[2]}</span>
+      <span class="w w3" data-egg data-swap={JSON.stringify(c.swap)}>{c.title[2]}</span>
     </h1>
     <div class="mascota"><Lii /></div>
     <p>{c.body}</p>
@@ -26,14 +26,14 @@ const c = t.landing.hero;
 
 <style>
   #hero {
-    height: 210svh;
+    height: 170svh;
   }
   #hero .shot {
     inset: 0;
     border-radius: 0;
   }
   h1 {
-    font-size: 10vw;
+    font-size: calc(7.8 * var(--u));
   }
   .w1 {
     left: 4vw;
@@ -41,7 +41,7 @@ const c = t.landing.hero;
   }
   .w2 {
     right: 4vw;
-    top: calc(15svh + 9.4vw);
+    top: calc(15svh + 7.6 * var(--u));
   }
   .w3 {
     right: 9vw;
@@ -51,7 +51,7 @@ const c = t.landing.hero;
     position: absolute;
     left: 3.4vw;
     bottom: 19svh;
-    width: 9.5vw;
+    width: calc(8 * var(--u));
   }
   p {
     position: absolute;

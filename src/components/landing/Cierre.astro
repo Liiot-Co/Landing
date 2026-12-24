@@ -13,8 +13,9 @@ const c = t.landing.cierre;
 ---
 
 <section id="agendar">
-  <div class="marco">
+  <div class="marco" data-egg>
     <Foto src={atardecer} alt={c.imageAlt} sizes="122vw" />
+    <div class="noche" aria-hidden="true"></div>
     <div class="shade"></div>
     <svg class="tz linea" aria-hidden="true"><path pathLength="1" d=""></path></svg>
     <svg class="tz firma" viewBox="10 0 28 48" role="img" aria-label={c.markAria}>
@@ -29,13 +30,12 @@ const c = t.landing.cierre;
       <p>{c.body}</p>
       <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
     </div>
-    <p class="note confian">{c.trusted}</p>
   </div>
 </section>
 
 <style>
   #agendar {
-    height: 238svh;
+    height: 270svh;
     padding: 18svh 1.2vw 1.2vw;
   }
   .marco {
@@ -55,6 +55,22 @@ const c = t.landing.cierre;
     transform: scale(1.22);
     transform-origin: 0 75%;
   }
+  /* Easter egg: al tocar el atardecer se hace de noche. */
+  .noche {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0a0620, #1b1040 60%, #3a1d55);
+    opacity: 0;
+    transition: opacity 1.4s;
+  }
+  .es-noche .noche {
+    opacity: 1;
+  }
+  .noche :global(i) {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--claro);
+  }
   #agendar .shade {
     background: linear-gradient(rgb(58 14 72 / 0.46) 50%, rgb(20 8 36 / 0.82));
   }
@@ -73,22 +89,22 @@ const c = t.landing.cierre;
     stroke-width: 1.5;
   }
   h2 {
-    font-size: 14vw;
+    font-size: calc(10 * var(--u));
   }
   .w {
     transition: opacity 0.4s;
   }
   .z1 {
     left: 3vw;
-    top: 12svh;
+    top: 15svh;
   }
   .z2 {
-    right: 3vw;
-    top: calc(12svh + 12.4vw);
+    right: 10vw;
+    top: calc(15svh + 9.2 * var(--u));
   }
   .z3 {
     left: 12vw;
-    top: calc(12svh + 24.8vw);
+    top: calc(15svh + 18.4 * var(--u));
   }
   .accion {
     position: absolute;
@@ -98,12 +114,6 @@ const c = t.landing.cierre;
   }
   .boton {
     margin-top: 20px;
-  }
-  .confian {
-    position: absolute;
-    left: calc(3.2vw + 92px);
-    bottom: 5svh;
-    width: 210px;
   }
   @media (max-width: 760px) {
     #agendar {
@@ -123,6 +133,7 @@ const c = t.landing.cierre;
     }
     .z1 {
       left: 5vw;
+      top: 12svh;
     }
     .z2 {
       right: 5vw;
@@ -136,11 +147,6 @@ const c = t.landing.cierre;
       left: calc(5vw + 64px);
       right: 5vw;
       bottom: 18svh;
-      width: auto;
-    }
-    .confian {
-      left: calc(5vw + 64px);
-      right: 5vw;
       width: auto;
     }
   }

@@ -13,13 +13,13 @@
  */
 interface Props {
   class?: string;
-  color?: "violet" | "white" | "black";
+  color?: "violet" | "light" | "white" | "black";
 }
 
 const { class: className = "size-8", color = "violet" } = Astro.props as Props;
 
 const fill =
-  color === "white" ? "#FFFFFF" : color === "black" ? "#0B0710" : "#8B45CC";
+  color === "white" ? "#FFFFFF" : color === "black" ? "#0B0710" : color === "light" ? "#B48AE8" : "#8B45CC";
 ---
 
 <svg

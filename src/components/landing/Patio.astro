@@ -1,0 +1,68 @@
+---
+/**
+ * Patio del logo: tras el cierre, el isotipo se desarma en bloques con física.
+ * Se arrastran y se lanzan; doble clic los cambia de figura y color.
+ */
+---
+
+<div id="logo-yard" class="patio" aria-hidden="true"></div>
+
+<style>
+  .patio {
+    position: relative;
+    z-index: 1;
+    height: 260px;
+    margin: 40px 4vw 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .patio :global(.logo-block) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform;
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.28));
+    transition: opacity 0.4s ease;
+  }
+  .patio:global(.is-ready) :global(.logo-block) {
+    opacity: 1;
+  }
+  .patio:global(.is-dragging) :global(.logo-block) {
+    cursor: grabbing;
+  }
+  /* Solo la silueta recibe el puntero: el resto del patio deja pasar el scroll. */
+  .patio :global(.logo-block path) {
+    pointer-events: auto;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.25s ease;
+  }
+  .patio :global(.logo-hand) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    width: 56px;
+    height: 56px;
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.45));
+  }
+  .patio :global(.logo-hand svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>
+
+<script>
+  import { initLogoPhysics } from "@/scripts/liiot-physics";
+
+  const yard = document.getElementById("logo-yard");
+  if (yard) void initLogoPhysics(yard);
+</script>

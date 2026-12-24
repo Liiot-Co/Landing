@@ -1,5 +1,5 @@
 ---
-/** Escena 6: tres mensajes; la foto cambia de lado y luego llena la pantalla. */
+/** Escena 6: tres mensajes, tres fotos que se relevan dentro del mismo marco. */
 import Foto from "./Foto.astro";
 import manoLuz from "@/assets/landing/mano-luz.jpg";
 import manosSol from "@/assets/landing/manos-sol.jpg";
@@ -8,17 +8,26 @@ import { t } from "@/i18n";
 
 const [escuche, acompane, libres] = t.landing.que.beats;
 const fotos = [
-  { src: manoLuz, alt: escuche.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
-  { src: manosSol, alt: acompane.imageAlt, sizes: "(max-width: 760px) 88vw, 44vw" },
+  { src: manoLuz, alt: escuche.imageAlt, sizes: "(max-width: 760px) 100vw, 64vw" },
+  { src: manosSol, alt: acompane.imageAlt, sizes: "(max-width: 760px) 100vw, 64vw" },
   { src: aves, alt: libres.imageAlt, sizes: "100vw", focus: "50% 88%" },
 ];
+const lados = ["lado lado--izq", "lado", "toda"];
 ---
 
 <section id="que">
   <div class="pin">
-    <div class="shot">
-      {fotos.map((foto) => <div class="capa"><Foto {...foto} /></div>)}
-      <div class="shade"></div>
+    <div class="cuadro" data-egg>
+      {
+        fotos.map((foto, i) => (
+          <div class={`capa c${i}`}>
+            <div class={lados[i]}>
+              <Foto {...foto} />
+            </div>
+          </div>
+        ))
+      }
+      <div class="luz" aria-hidden="true"></div>
     </div>
     {
       [escuche, acompane, libres].map((beat, i) => (
@@ -40,44 +49,62 @@ const fotos = [
 
 <style>
   #que {
-    height: 360svh;
-  }
-  /* En celular la última foto cubre también la zona que libera la barra del navegador. */
-  #que .pin {
-    overflow-x: clip;
-    overflow-y: visible;
-  }
-  .shot {
-    left: 4vw;
-    top: 13svh;
-    width: 44vw;
-    height: 78svh;
+    height: 520svh;
   }
   .capa {
     position: absolute;
     inset: 0;
+    background: var(--base);
   }
-  #que .shade {
-    opacity: 0;
+  .c0 {
+    --base: #101719;
+  }
+  .c1 {
+    --base: #120e16;
+  }
+  .toda {
+    position: absolute;
+    inset: 0;
+  }
+  .toda::after {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: rgb(12 8 26 / 0.56);
+  }
+  /* Easter egg: la luz de la mano sigue al puntero. */
+  .luz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44vmax;
+    height: 44vmax;
+    margin: -22vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 190 120 / 0.42), transparent 68%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
   }
   .mensaje {
     position: absolute;
+    pointer-events: none;
   }
   h2 {
     margin-bottom: 28px;
-    font-size: 9.6vw;
+    font-size: calc(7 * var(--u));
   }
   p {
-    max-width: 28vw;
+    max-width: 30vw;
   }
   .b0 {
-    left: 52vw;
-    bottom: 12svh;
+    left: 58vw;
+    bottom: 15svh;
   }
   .b1 {
-    left: 4vw;
-    top: 18svh;
+    left: 5vw;
+    top: 22svh;
   }
   .b2 {
     left: 0;
@@ -86,14 +113,17 @@ const fotos = [
     text-align: center;
   }
   .b2 h2 {
-    font-size: 10vw;
+    font-size: calc(7.6 * var(--u));
   }
   .b2 p {
     margin: 0 auto;
     color: #fff;
   }
   @media (max-width: 760px) {
-    #que .shade {
+    #que {
+      height: 360svh;
+    }
+    .toda::after {
       background: rgb(12 8 26 / 0.66);
     }
     h2,

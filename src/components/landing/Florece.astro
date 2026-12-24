@@ -1,5 +1,8 @@
 ---
-/** Escena 4: mosaico escalonado con paralaje suave (`data-par` = recorrido en px). */
+/**
+ * Escena 4: mosaico escalonado con paralaje suave (`data-par` = recorrido en px).
+ * En escritorio queda fija y la frase completa cabe en una pantalla; en celular fluye.
+ */
 import Foto from "./Foto.astro";
 import mariposa from "@/assets/landing/mariposa.jpg";
 import faroles from "@/assets/landing/faroles.jpg";
@@ -11,90 +14,105 @@ const c = t.landing.florece;
 ---
 
 <section id="florece">
-  <figure class="ph m1" data-par="-60">
-    <Foto src={mariposa} alt={c.images.mariposa} sizes="(max-width: 760px) 52vw, 25vw" />
-  </figure>
-  <figure class="ph m2" data-par="50">
-    <Foto src={faroles} alt={c.images.faroles} sizes="(max-width: 760px) 32vw, 18vw" />
-  </figure>
-  <figure class="ph m3" data-par="-110">
-    <Foto src={mujerMar} alt={c.images.mujerMar} sizes="(max-width: 760px) 64vw, 34vw" />
-  </figure>
-  <figure class="ph m4" data-par="70">
-    <Foto src={vitral} alt={c.images.vitral} sizes="(max-width: 760px) 40vw, 27vw" />
-  </figure>
-  <h2>
-    <span class="w f1">{c.title[0]}</span>
-    <span class="w f2">{c.title[1]}</span>
-    <span class="w f3">{c.title[2]}</span>
-  </h2>
-  <p>{c.body}</p>
+  <div class="pin">
+    <figure class="ph m1" data-egg data-par="-60">
+      <Foto src={mariposa} alt={c.images.mariposa} sizes="(max-width: 760px) 52vw, 20vw" />
+    </figure>
+    <figure class="ph m2" data-egg data-par="50">
+      <Foto src={faroles} alt={c.images.faroles} sizes="(max-width: 760px) 32vw, 13vw" />
+    </figure>
+    <figure class="ph m3" data-egg data-par="-110">
+      <Foto src={mujerMar} alt={c.images.mujerMar} sizes="(max-width: 760px) 64vw, 24vw" />
+    </figure>
+    <figure class="ph m4" data-egg data-par="70">
+      <Foto src={vitral} alt={c.images.vitral} sizes="(max-width: 760px) 40vw, 18vw" />
+    </figure>
+    <h2>
+      <span class="w f1">{c.title[0]}</span>
+      <span class="w f2">{c.title[1]}</span>
+      <span class="w f3">{c.title[2]}</span>
+    </h2>
+    <p>{c.body}</p>
+  </div>
 </section>
 
 <style>
   #florece {
-    height: 92vw;
+    height: 200svh;
     margin: 0 0 6svh;
   }
   h2 {
-    font-size: 9.4vw;
+    font-size: calc(6.4 * var(--u));
   }
   .m1 {
     left: 4vw;
-    top: 0;
-    width: 25vw;
-    height: 35vw;
+    top: 14svh;
+    width: 20vw;
+    height: 40svh;
   }
   .m2 {
-    left: 37vw;
-    top: 14vw;
-    width: 18vw;
-    height: 20vw;
+    left: 31vw;
+    top: 33svh;
+    width: 13vw;
+    height: 21svh;
   }
   .m3 {
     right: 4vw;
-    top: 14vw;
-    width: 33vw;
-    height: 42vw;
+    top: 18svh;
+    width: 24vw;
+    height: 52svh;
   }
   .m4 {
-    left: 12vw;
-    top: 52vw;
-    width: 27vw;
-    height: 33vw;
+    left: 46vw;
+    top: 46svh;
+    width: 18vw;
+    height: 42svh;
   }
   .f1 {
-    left: 32vw;
-    top: 1vw;
+    left: 27vw;
+    top: 15svh;
   }
   .f2 {
     left: 4vw;
-    top: 38vw;
+    top: 60svh;
   }
   .f3 {
-    right: 5vw;
-    top: 61vw;
+    right: 4vw;
+    top: 78svh;
   }
   p {
     position: absolute;
-    left: 44vw;
-    top: 74vw;
+    left: 4vw;
+    top: 76svh;
     width: 30vw;
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .m4 {
+      left: 43vw;
+      width: 17vw;
+    }
   }
   @media (max-width: 760px) {
     #florece {
       height: 262vw;
+    }
+    #florece .pin {
+      position: static;
+      height: auto;
+      overflow: visible;
     }
     h2 {
       font-size: 13.4vw;
     }
     .m1 {
       left: 6vw;
+      top: 0;
       width: 52vw;
       height: 66vw;
     }
     .m2 {
       left: 62vw;
+      top: 14vw;
       width: 32vw;
       height: 44vw;
     }

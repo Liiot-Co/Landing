@@ -38,7 +38,8 @@ export function custom(el: HTMLElement): Scene {
         ? 1
         : n
           ? clamp((f.pos + f.H * 0.75 - box.top - demoTop) / (f.H * 0.6))
-          : progress(f, box);
+          : // El reporte queda listo al 70 % y el resto del scroll es para leerlo.
+            clamp(progress(f, box) / 0.7);
 
       chips.forEach(({ node, dot, before, after }, i) => {
         const t = seg(p, 0.12 + i * 0.07, 0.5 + i * 0.07);

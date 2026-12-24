@@ -1,7 +1,7 @@
 ---
 /** Menú en píldora, común a la landing y las páginas legales. */
 import { LIIOT_BOOKING_URL } from "@/constants/contact";
-import { ISOTIPO_PATHS } from "@/constants/isotipo";
+import LiiotMark from "@/components/ui/LiiotMarkAnimated.astro";
 import { t } from "@/i18n";
 
 const c = t.navbar;
@@ -9,12 +9,11 @@ const c = t.navbar;
 
 <header class="nav">
   <nav aria-label={c.navAria}>
-    <a class="marca" href="/#hero" aria-label={c.brandAria}>
-      <svg width="30" height="30" viewBox="0 0 48 48" fill="#B48AE8" aria-hidden="true">
-        {ISOTIPO_PATHS.map((d) => <path d={d} />)}
-      </svg>
-      Liiot
-    </a>
+    <div class="marca">
+      {/* Easter egg: el isotipo gira con el puntero y cambia de figura al tocarlo */}
+      <span class="isotipo"><LiiotMark class="size-[30px]" color="light" /></span>
+      <a href="/#hero" aria-label={c.brandAria}>Liiot</a>
+    </div>
     <div class="menu">
       {c.links.map((link) => <a class="enlace" href={link.path}>{link.name}</a>)}
       <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
@@ -30,16 +29,36 @@ const c = t.navbar;
     right: 3vw;
     z-index: 5;
     line-height: normal;
+    transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
   nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    max-width: 100%;
+    margin: 0 auto;
     padding: 8px 8px 8px 24px;
     border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: 999px;
     background: rgb(12 8 26 / 0.74);
     backdrop-filter: blur(16px);
+    transition:
+      max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Al bajar, la píldora se encoge. */
+  .nav.compacta {
+    top: 12px;
+  }
+  .compacta nav {
+    max-width: 560px;
+    padding: 4px 4px 4px 18px;
+  }
+  .isotipo {
+    transition: scale 0.35s;
+  }
+  .compacta .isotipo {
+    scale: 0.85;
   }
   .marca {
     display: flex;
@@ -89,4 +108,24 @@ const c = t.navbar;
       padding: 0 12px;
     }
   }
+  @media (max-width: 760px) {
+    .compacta nav {
+      max-width: 300px;
+      padding: 0 6px 0 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav,
+    nav,
+    .isotipo {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".nav");
+  const update = () => header?.classList.toggle("compacta", window.scrollY > 20);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>

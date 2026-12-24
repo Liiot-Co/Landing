@@ -12,13 +12,16 @@ const c = t.landing.custom;
   {/* Ancla del sitio anterior */}
   <span id="proyectos" class="ancla"></span>
   <div class="pin">
+    <div class="cuadro">
+      <Foto src={textura} alt="" sizes="100vw" />
+      <div class="sombra"></div>
+    </div>
     <div class="texto">
       <h2>{c.title[0]}<br />{c.title[1]}</h2>
       <p>{c.body}</p>
       <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
     </div>
-    <div class="demo">
-      <Foto src={textura} alt="" sizes="(max-width: 760px) 92vw, 54vw" />
+    <div class="demo" data-egg>
       <div class="reporte">
         <b>{c.report.title}</b>
         <span>{c.report.status}</span>
@@ -40,7 +43,7 @@ const c = t.landing.custom;
 
 <style>
   #custom {
-    height: 230svh;
+    height: 300svh;
   }
   .ancla {
     position: absolute;
@@ -48,13 +51,13 @@ const c = t.landing.custom;
   }
   .texto {
     position: absolute;
-    left: 4vw;
-    top: 18svh;
-    width: 32vw;
+    left: 5vw;
+    top: 24svh;
+    width: 30vw;
   }
   h2 {
     margin-bottom: 30px;
-    font-size: 8vw;
+    font-size: calc(6 * var(--u));
   }
   p {
     margin-bottom: 30px;
@@ -62,18 +65,15 @@ const c = t.landing.custom;
   .demo {
     position: absolute;
     right: 4vw;
-    top: 13svh;
-    width: 54vw;
-    height: 80svh;
-    overflow: hidden;
-    border-radius: var(--radio);
+    top: 15svh;
+    width: 48vw;
+    height: 72svh;
     container-type: size;
   }
-  .demo > :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .sombra {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(18 8 36 / 0.94) 30%, rgb(18 8 36 / 0.72) 42%, transparent 62%);
   }
   .reporte {
     position: absolute;
@@ -127,12 +127,18 @@ const c = t.landing.custom;
   small {
     position: absolute;
     left: 24px;
-    bottom: 18px;
+    bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgb(12 8 26 / 0.6);
     font-size: 14px;
     color: var(--claro);
   }
   /* Tabletas: el panel es angosto y el texto de las fichas no cabía. */
   @media (min-width: 761px) and (max-width: 1000px) {
+    .demo {
+      width: 56vw;
+    }
     .ficha {
       gap: 8px;
       padding: 0 12px;
@@ -145,7 +151,7 @@ const c = t.landing.custom;
   @media (max-width: 760px) {
     #custom {
       height: auto;
-      padding: 12svh 0;
+      padding: 6svh 0;
     }
     #custom .pin {
       position: relative;
@@ -157,7 +163,10 @@ const c = t.landing.custom;
       left: 0;
       top: 0;
       width: auto;
-      padding: 0 6vw;
+      padding: 9svh 6vw 0;
+    }
+    .sombra {
+      background: linear-gradient(rgb(18 8 36 / 0.94) 34%, rgb(18 8 36 / 0.7) 46%, transparent 66%);
     }
     h2 {
       font-size: 17vw;
@@ -168,7 +177,7 @@ const c = t.landing.custom;
       top: 0;
       width: 92vw;
       height: 112vw;
-      margin: 40px 4vw 0;
+      margin: 20px 4vw 0;
     }
     .reporte {
       left: 7%;

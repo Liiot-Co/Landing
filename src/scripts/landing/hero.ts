@@ -2,6 +2,7 @@ import { ease, frameBox, lerp, move, pick, progress, type Scene } from "./engine
 
 export function hero(el: HTMLElement): Scene {
   const shot = pick(el, ".shot");
+  const photo = pick(shot, "img");
   const first = pick(el, ".w1");
   const last = pick(el, ".w3");
   const eyes = pick<SVGGElement>(el, ".ojos");
@@ -12,13 +13,10 @@ export function hero(el: HTMLElement): Scene {
     alive: true,
     update(f, box) {
       const { W, H } = f;
-      const e = ease(progress(f, box) / 0.85);
-      const full = lerp(f.visibleH, H, e);
-      if (f.mobile) {
-        frameBox(shot, W * 0.1 * e, H * 0.33 * e, lerp(W, W * 0.8, e), lerp(full, H * 0.36, e), 28 * e);
-      } else {
-        frameBox(shot, W * 0.3 * e, H * 0.2 * e, lerp(W, W * 0.36, e), lerp(full, H * 0.66, e), 28 * e);
-      }
+      const e = ease(progress(f, box) / 0.6);
+      const m = W * 0.012 * e;
+      frameBox(shot, m, m, W - 2 * m, lerp(f.visibleH, H, e) - 2 * m, 28 * e);
+      photo.style.transform = f.still ? "none" : `scale(${lerp(1.1, 1, e)})`;
       if (f.still) {
         first.style.transform = last.style.transform = "none";
         eyes.removeAttribute("transform");

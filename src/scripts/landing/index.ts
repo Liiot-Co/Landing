@@ -1,6 +1,8 @@
 import { startEngine, type Scene } from "./engine";
+import { bleepy } from "./bleepy";
 import { cierre } from "./cierre";
 import { custom } from "./custom";
+import { initEggs } from "./eggs";
 import { giro } from "./giro";
 import { hero } from "./hero";
 import { junte } from "./junte";
@@ -18,7 +20,7 @@ const SCENES: Record<string, (el: HTMLElement) => Scene> = {
   que,
   junte,
   custom,
-  bleepy: parallax,
+  bleepy,
   agendar: cierre,
 };
 
@@ -30,7 +32,12 @@ export function initLanding(): (() => void) | undefined {
     const el = document.getElementById(id);
     return el ? [create(el)] : [];
   });
-  return startEngine(root, scenes);
+  const stopEngine = startEngine(root, scenes);
+  const stopEggs = initEggs();
+  return () => {
+    stopEngine();
+    stopEggs();
+  };
 }
 
 const stop = initLanding();

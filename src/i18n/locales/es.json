@@ -46,7 +46,13 @@
       ],
       "body": "Este es el manifiesto de Liiot. Desliza para leerlo.",
       "imageAlt": "Mujer sentada en una cerca frente a un campo al atardecer",
-      "liiAria": "Lii, la mascota de Liiot, saluda"
+      "liiAria": "Saluda a Lii, la mascota de Liiot",
+      "swap": [
+        "humana.",
+        "cercana.",
+        "honesta.",
+        "tuya."
+      ]
     },
     "repetir": {
       "title": "Naciste para mucho más que repetir.",
@@ -57,6 +63,12 @@
         "perseguir repetir perseguir repetir perseguir repetir perseguir repetir perseguir repetir",
         "volver a empezar volver a empezar volver a empezar volver a empezar volver a empezar",
         "copiar pegar copiar pegar copiar pegar copiar pegar copiar pegar"
+      ],
+      "rowsAwake": [
+        "crear imaginar crear imaginar crear imaginar crear imaginar crear imaginar",
+        "jugar descansar jugar descansar jugar descansar jugar descansar jugar descansar jugar descansar",
+        "tener tiempo tener tiempo tener tiempo tener tiempo tener tiempo tener tiempo",
+        "crear imaginar crear imaginar crear imaginar crear imaginar crear imaginar"
       ]
     },
     "florece": {
@@ -172,7 +184,6 @@
       ],
       "body": "Trabajemos una mejor vida, juntos.",
       "cta": "Planeamos juntos",
-      "trusted": "Confían en nosotros: Quality AV",
       "imageAlt": "Sol ocultándose en el mar",
       "markAria": "Liiot"
     }
