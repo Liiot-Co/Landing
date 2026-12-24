@@ -1,0 +1,67 @@
+/** Piezas comunes de las páginas de servicio. Lo propio de cada página vive en su componente. */
+:where(.servicio) section {
+  padding: 16svh 4vw 0;
+}
+:where(.servicio) h1 {
+  font-size: calc(6.2 * var(--u));
+}
+:where(.servicio) h2 {
+  max-width: 16em;
+  font-size: calc(4.6 * var(--u));
+  line-height: 0.96;
+}
+:where(.servicio) h3 {
+  margin: 0 0 8px;
+  font-family: var(--titular);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+:where(.servicio) :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.servicio) figure {
+  margin: 0;
+}
+:where(.servicio) .intro {
+  max-width: 40em;
+  margin-top: 24px;
+}
+:where(.servicio) .marco {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+}
+:where(.servicio) .marco > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Dibujo de un trazo, centrado en su caja. */
+.landing .dibujo {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 3;
+}
+:where(.servicio) .ejemplo {
+  margin-top: 20px;
+  font-size: 15px;
+  color: var(--nota);
+}
+@media (max-width: 760px) {
+  :where(.servicio) section {
+    padding: 12svh 6vw 0;
+  }
+  :where(.servicio) h1 {
+    font-size: 11vw;
+  }
+  :where(.servicio) h2 {
+    font-size: 10vw;
+  }
+}

@@ -15,7 +15,10 @@ const c = t.landing.custom;
     <div class="texto">
       <h2>{c.title[0]}<br />{c.title[1]}</h2>
       <p>{c.body}</p>
-      <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+      <div class="acciones">
+        <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+        <a class="mas" href={c.more.path}>{c.more.text}</a>
+      </div>
     </div>
     <div class="demo" data-egg>
       <Foto src={textura} alt="" sizes="(max-width: 760px) 92vw, 48vw" />

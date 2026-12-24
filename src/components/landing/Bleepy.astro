@@ -26,7 +26,10 @@ const c = t.landing.bleepy;
     <h2>{c.title}</h2>
     <div class="texto">
       <p>{c.body}</p>
-      <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+      <div class="acciones">
+        <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.cta}</a>
+        <a class="mas" href={c.more.path}>{c.more.text}</a>
+      </div>
       <p class="note">{c.note}</p>
     </div>
   </div>
@@ -75,7 +78,7 @@ const c = t.landing.bleepy;
     border-radius: var(--radio);
     background: var(--noche);
   }
-  .boton {
+  .acciones {
     margin: 24px 0 14px;
   }
   @media (max-width: 760px) {

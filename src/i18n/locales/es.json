@@ -1,7 +1,7 @@
 {
   "seo": {
     "defaultTitle": "Liiot | Tecnología humana y software a la medida",
-    "defaultDescription": "Empresa de tecnología en Bogotá. Hacemos software a la medida para empresas y Bleepy, que une marcas con creadores de contenido.",
+    "defaultDescription": "Empresa de tecnología en Bogotá. Hacemos software a la medida para empresas y Bleepy, estrategias de marketing con creadores de contenido.",
     "ogImageAlt": "Liiot — Construimos tu futuro contigo",
     "schema": {
       "organizationDescription": "Nueva empresa de tecnología que construye un mejor futuro. Creamos software a medida, productos digitales escalables y soluciones de automatización de procesos.",
@@ -12,8 +12,8 @@
           "description": "Desarrollo de sistemas a medida y automatizaciones operativas (ej. caso SG-SST) para que los equipos dejen el papeleo atrás."
         },
         "digitalProducts": {
-          "name": "Lanzamiento de Plataformas y Productos Digitales (Bleepy)",
-          "description": "Desarrollo de plataformas modernas que conectan audiencias, marcas y creadores de contenido sin fricción publicitaria."
+          "name": "Bleepy - Estrategias de marketing con creadores",
+          "description": "Plataforma que arma con IA la estrategia y el plan de contenido de una marca y la conecta con creadores de contenido."
         },
         "consulting": {
           "name": "Consultoría Tecnológica & Arquitectura",
@@ -29,11 +29,11 @@
     "links": [
       {
         "name": "Custom",
-        "path": "/#custom"
+        "path": "/software-a-la-medida/"
       },
       {
         "name": "Bleepy",
-        "path": "/#bleepy"
+        "path": "/bleepy/"
       },
       {
         "name": "Nosotros",
@@ -168,16 +168,24 @@
             "after": "Respuesta enviada"
           }
         ]
+      },
+      "more": {
+        "text": "Ver qué construimos",
+        "path": "/software-a-la-medida/"
       }
     },
     "bleepy": {
       "title": "Bleepy",
-      "body": "Para marcas y creadores. Los unimos por recomendación para contar historias que le importen a su gente.",
+      "body": "Para marcas y creadores. Armamos la estrategia de marketing y la unimos con quien mejor puede contarla.",
       "cta": "Cuéntanos si te interesa",
       "note": "Próximamente",
       "images": {
         "ojo": "Primer plano de un ojo con reflejos de colores",
         "tintas": "Mesa de trabajo de un creador con tintas y pinceles"
+      },
+      "more": {
+        "text": "Conoce Bleepy",
+        "path": "/bleepy/"
       }
     },
     "cierre": {
@@ -237,8 +245,8 @@
         "path": "/bleepy/"
       },
       {
-        "name": "Parrilla de contenido",
-        "path": "/parrilla-de-contenido/"
+        "name": "Estrategias de marketing",
+        "path": "/estrategias-de-marketing/"
       }
     ]
   },
@@ -417,7 +425,7 @@
         "de tu equipo."
       ],
       "body": "Liiot Custom es desarrollo de software a la medida para empresas en Colombia. Escuchamos cómo trabaja tu negocio, automatizamos lo repetido y enseñamos a tu equipo a usarlo.",
-      "imageAlt": "Dos manos en violeta y naranja con una luz entre ellas",
+      "imageAlt": "Ventanal de vidrios de colores armado por piezas",
       "blocks": [
         {
           "title": "Qué podemos construir contigo",
@@ -513,26 +521,86 @@
           "text": "Conoce al equipo",
           "path": "/nosotros/"
         }
+      },
+      "example": "Pantallas ilustrativas",
+      "ui": {
+        "system": {
+          "title": "Pedidos",
+          "rows": [
+            [
+              "Panadería Sol",
+              "Entregado"
+            ],
+            [
+              "Taller Norte",
+              "En camino"
+            ],
+            [
+              "Café Lunar",
+              "Por aprobar"
+            ]
+          ]
+        },
+        "auto": [
+          "Lunes, 8:00",
+          "Reporte listo"
+        ],
+        "web": "Tu plataforma",
+        "sst": [
+          "Evidencia de capacitación",
+          "Firmado"
+        ],
+        "links": [
+          "Correo",
+          "Hojas",
+          "Pagos"
+        ],
+        "advice": [
+          "Construir",
+          "Comprar",
+          "Dejar igual"
+        ],
+        "files": [
+          "pedidos.xlsx",
+          "pedidos_final.xlsx",
+          "pedidos_final_v3.xlsx"
+        ],
+        "copies": [
+          "Correo",
+          "Excel",
+          "Sistema"
+        ],
+        "copy": "Ana Ruiz, 24 unidades",
+        "chat": [
+          "¿En qué va el pedido?",
+          "Creo que lo tiene Luis",
+          "Luis está de vacaciones"
+        ]
       }
     },
     "bleepy": {
-      "metaTitle": "Bleepy | Creadores UGC y plan de contenido para marcas",
-      "metaDescription": "Bleepy arma el plan de contenido de tu marca con IA y la conecta con creadores de contenido y UGC que saben contarla. Un producto de Liiot.",
+      "metaTitle": "Bleepy | Estrategias de marketing con creadores",
+      "metaDescription": "Bleepy arma con IA la estrategia de marketing y el plan de contenido de tu marca, y la conecta con creadores que saben contarla. Un producto de Liiot.",
       "title": [
-        "Tu marca,",
+        "Tu estrategia",
+        "de marketing,",
         "contada por",
         "creadores."
       ],
-      "body": "Bleepy es una plataforma de marketing de contenidos. Arma con IA el plan de contenido de tu marca y la une con el creador que mejor puede contarla.",
+      "body": "Bleepy convierte lo que quieres lograr este mes en una estrategia de marketing: qué decir, a quién, en qué canales y con qué creador.",
       "note": "Próximamente",
       "imageAlt": "Primer plano de un ojo con reflejos de colores",
       "blocks": [
         {
-          "title": "Para marcas que quieren mejor contenido",
+          "title": "De la estrategia a la publicación",
           "items": [
             {
-              "title": "Un plan claro cada mes",
-              "text": "Piezas, canales y referencias pensadas para tu objetivo, en una parrilla de contenido lista para trabajar."
+              "title": "Una estrategia con objetivo",
+              "text": "Partimos de lo que tu marca necesita ahora: que la conozcan, que confíen en ella o que le compren."
+            },
+            {
+              "title": "Un plan para cumplirla",
+              "text": "La estrategia se convierte en piezas, canales y fechas concretas para el mes."
             },
             {
               "title": "Creadores que encajan",
@@ -540,9 +608,13 @@
             },
             {
               "title": "Datos para el mes siguiente",
-              "text": "Lo que pasa con cada publicación ayuda a ajustar el plan que viene."
+              "text": "Lo que pasa con cada publicación ayuda a ajustar la estrategia que viene."
             }
-          ]
+          ],
+          "link": {
+            "text": "Cómo hacer una parrilla de contenido",
+            "path": "/parrilla-de-contenido/"
+          }
         },
         {
           "title": "Para creadores de contenido",
@@ -557,8 +629,8 @@
             "text": "Una charla corta con el asistente: qué haces, para quién y cómo te ves."
           },
           {
-            "title": "Recibe tu plan",
-            "text": "Ideas y piezas para el mes, con su formato y su canal."
+            "title": "Recibe tu estrategia",
+            "text": "Objetivo, mensajes y piezas para el mes, con su formato y su canal."
           },
           {
             "title": "Elige a tu creador",
@@ -579,7 +651,7 @@
           },
           {
             "title": "¿Bleepy es una agencia de marketing?",
-            "text": "No. Es una plataforma que te ayuda a planear el contenido y a encontrar a la persona que lo va a crear."
+            "text": "No. Es una plataforma que te ayuda a definir la estrategia, planear el contenido y encontrar a la persona que lo va a crear."
           },
           {
             "title": "¿Ya puedo usar Bleepy?",
@@ -592,9 +664,57 @@
         "body": "Cuéntanos qué vendes y a quién quieres llegar.",
         "cta": "Cuéntanos si te interesa",
         "link": {
-          "text": "Aprende a hacer una parrilla de contenido",
-          "path": "/parrilla-de-contenido/"
+          "text": "Conoce las estrategias de marketing",
+          "path": "/estrategias-de-marketing/"
         }
+      },
+      "example": "Ejemplo ilustrativo",
+      "ui": {
+        "chat": [
+          "¿Qué quieres lograr este mes?",
+          "Que el barrio conozca mi cafetería",
+          "¿Y quién te visita hoy?",
+          "Gente que trabaja cerca"
+        ],
+        "plan": {
+          "title": "Tu estrategia",
+          "goalLabel": "Objetivo",
+          "goal": "Que te conozcan",
+          "messageLabel": "Mensaje",
+          "message": "El café que queda a la vuelta",
+          "pieces": [
+            [
+              "Martes",
+              "Historia"
+            ],
+            [
+              "Jueves",
+              "Video corto"
+            ],
+            [
+              "Sábado",
+              "Foto"
+            ]
+          ]
+        },
+        "creator": [
+          "Video corto",
+          "Cuenta lugares de barrio",
+          "Agendar reunión"
+        ],
+        "chips": [
+          "Que te conozcan",
+          "Jueves, video corto",
+          "Encaja con tu marca",
+          "Repite lo que funcionó"
+        ],
+        "formats": [
+          "Video corto",
+          "Fotografía",
+          "Animación",
+          "Ilustración",
+          "UGC"
+        ]
       }
     },
     "parrilla": {
@@ -728,13 +848,188 @@
         ]
       },
       "closing": {
-        "title": "¿Y si el plan llegara armado?",
-        "body": "Bleepy propone la parrilla de tu marca y te conecta con el creador que puede hacerla realidad.",
+        "title": "Primero la estrategia, después la parrilla.",
+        "body": "Bleepy arma las dos con tu marca y te conecta con el creador que puede hacerlas realidad.",
         "cta": "Hablemos de tu parrilla",
+        "link": {
+          "text": "Empieza por la estrategia",
+          "path": "/estrategias-de-marketing/"
+        }
+      },
+      "ui": {
+        "poll": [
+          "Filtrado",
+          "Espresso"
+        ],
+        "slide": "3 errores",
+        "post": {
+          "when": "Jueves, TikTok",
+          "goal": "Que te conozcan",
+          "topic": "Una mañana en la cafetería",
+          "cta": "Etiqueta con quién vendrías",
+          "owner": "Crea: Sara. Aprueba: Leo",
+          "result": "Guardados: anótalo aquí"
+        },
+        "goals": [
+          "Que te conozcan",
+          "Que confíen en ti",
+          "Que te compren"
+        ],
+        "themes": [
+          "Recetas",
+          "El barrio",
+          "Quiénes somos",
+          "Novedades"
+        ]
+      }
+    },
+    "estrategias": {
+      "metaTitle": "Estrategias de marketing: tipos, ejemplos y cómo elegir",
+      "metaDescription": "Qué es una estrategia de marketing, seis tipos que sirven a marcas pequeñas, ejemplos por objetivo y cómo crear la tuya en tres pasos.",
+      "title": [
+        "Estrategias",
+        "de marketing",
+        "que sí se usan."
+      ],
+      "body": "Una estrategia de marketing es la decisión de a quién quieres llegar, qué quieres que piense de tu marca y cómo vas a lograrlo. Todo lo demás, las publicaciones, los anuncios y los videos, sale de ahí.",
+      "imageAlt": "Mariposa naranja y violeta sobre una margarita",
+      "blocks": [
+        {
+          "title": "Seis tipos de estrategias de marketing",
+          "items": [
+            {
+              "title": "Marketing de contenidos",
+              "text": "Enseñas o entretienes con lo que sabes. Construye confianza y sigue trabajando con el tiempo."
+            },
+            {
+              "title": "Marketing con creadores",
+              "text": "Una persona cuenta tu marca con su propia voz. Sirve para sonar cercano y mostrar el producto en la vida real."
+            },
+            {
+              "title": "Redes sociales",
+              "text": "Conversas todos los días donde ya está tu público, en uno o dos canales bien atendidos."
+            },
+            {
+              "title": "Buscadores",
+              "text": "Apareces cuando alguien busca lo que vendes, con páginas útiles o con anuncios."
+            },
+            {
+              "title": "Correo y mensajes",
+              "text": "Hablas con quienes ya te conocen: novedades, recordatorios y razones para volver."
+            },
+            {
+              "title": "Recomendación",
+              "text": "Haces fácil que un cliente contento traiga a otro."
+            }
+          ]
+        },
+        {
+          "title": "Ejemplos de estrategias de marketing",
+          "intro": "Empieza por el objetivo y no por la red social. Así se vería para una cafetería de barrio.",
+          "table": {
+            "caption": "Ejemplos ilustrativos por objetivo",
+            "head": [
+              "Objetivo",
+              "Estrategia",
+              "Qué se hace",
+              "Cómo se mide"
+            ],
+            "rows": [
+              [
+                "Que te conozcan",
+                "Marketing con creadores",
+                "Tres creadores del barrio cuentan su mañana en la cafetería",
+                "Personas alcanzadas y visitas al perfil"
+              ],
+              [
+                "Que confíen en ti",
+                "Marketing de contenidos",
+                "Una serie corta sobre cómo preparar buen café en casa",
+                "Guardados, compartidos y mensajes"
+              ],
+              [
+                "Que te compren",
+                "Buscadores",
+                "Una ficha de Google completa, con fotos, horario y carta",
+                "Llamadas y rutas hasta el local"
+              ],
+              [
+                "Que vuelvan",
+                "Correo y mensajes",
+                "Un aviso los jueves con el postre del fin de semana",
+                "Reservas por mensaje"
+              ]
+            ]
+          },
+          "link": {
+            "text": "Cómo hacer una parrilla de contenido",
+            "path": "/parrilla-de-contenido/"
+          }
+        }
+      ],
+      "steps": {
+        "title": "Cómo crear la tuya",
+        "items": [
+          {
+            "title": "Elige un solo objetivo",
+            "text": "Decide qué debe cambiar en los próximos tres meses y cómo sabrás que cambió."
+          },
+          {
+            "title": "Escoge a quién le hablas",
+            "text": "Describe a una persona real: qué necesita, qué la frena y dónde pasa su tiempo."
+          },
+          {
+            "title": "Prueba, mide y ajusta",
+            "text": "Empieza con una o dos estrategias. Quédate con lo que funciona y suelta el resto."
+          }
+        ]
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "items": [
+          {
+            "title": "¿Estrategia y plan de marketing son lo mismo?",
+            "text": "No. La estrategia dice qué quieres lograr y por qué camino. El plan dice qué se hace, quién lo hace y cuándo."
+          },
+          {
+            "title": "¿Qué estrategia le conviene a una empresa pequeña?",
+            "text": "La que pueda sostener. Suele funcionar mejor un contenido constante en un canal, junto con la recomendación de clientes, que estar en todas las redes a medias."
+          },
+          {
+            "title": "¿Marketing y mercadeo son lo mismo?",
+            "text": "Sí. En Colombia se usan las dos palabras para lo mismo, así que una estrategia de mercadeo es una estrategia de marketing."
+          },
+          {
+            "title": "¿La inteligencia artificial puede hacer la estrategia?",
+            "text": "Ayuda a ordenar ideas y a proponer opciones. Conocer a tus clientes y decidir qué quieres representar sigue siendo tuyo."
+          }
+        ]
+      },
+      "closing": {
+        "title": "Tu estrategia, lista para contarse.",
+        "body": "Bleepy la arma con tu marca y te conecta con el creador que puede hacerla realidad.",
+        "cta": "Hablemos de tu estrategia",
         "link": {
           "text": "Conoce Bleepy",
           "path": "/bleepy/"
         }
+      },
+      "ui": {
+        "slides": [
+          "Muele al momento",
+          "Agua a 93 °C",
+          "Espera 4 minutos"
+        ],
+        "listing": [
+          "Cafetería del barrio",
+          "Abierto hasta las 8 p. m.",
+          "Cómo llegar"
+        ],
+        "message": [
+          "Este fin de semana hay torta de naranja.",
+          "Guárdame dos"
+        ],
+        "measure": "Se mide con"
       }
     }
   }

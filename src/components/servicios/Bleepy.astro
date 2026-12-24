@@ -1,0 +1,496 @@
+---
+/** Bleepy: abanico de videos, un teléfono que cambia con el scroll y formatos de creadores. */
+import Servicio from "@/components/Servicio.astro";
+import Foto from "@/components/landing/Foto.astro";
+import ojo from "@/assets/landing/bleepy-ojo.jpg";
+import mar from "@/assets/landing/mujer-mar.jpg";
+import manosSol from "@/assets/landing/manos-sol.jpg";
+import manoLuz from "@/assets/landing/mano-luz.jpg";
+import vitral from "@/assets/landing/vitral.jpg";
+import mariposa from "@/assets/landing/mariposa.jpg";
+import atardecer from "@/assets/landing/cierre-atardecer.jpg";
+import faroles from "@/assets/landing/faroles.jpg";
+import aves from "@/assets/landing/aves.jpg";
+import panel from "@/assets/landing/panel-rojo.jpg";
+import tintas from "@/assets/landing/bleepy-tintas.jpg";
+import campo from "@/assets/landing/hero-campo.jpg";
+import grupo from "@/assets/landing/grupo.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { t } from "@/i18n";
+
+const c = t.services.bleepy;
+const ui = c.ui;
+const [camino, creadores] = c.blocks;
+const abanico = [
+  { src: mar, alt: "", par: -40 },
+  { src: manosSol, alt: "", par: -90 },
+  { src: ojo, alt: c.imageAlt, par: -60 },
+];
+const fotosCamino = [manoLuz, vitral, mariposa, atardecer];
+const fotosFormato = [faroles, aves, panel, tintas, campo];
+---
+
+<Servicio page={c} cierre={grupo} rosado>
+  <section class="hero escena">
+    <div class="texto">
+      <h1>{c.title.map((line, i) => <Fragment>{i > 0 && <br />}{line}{" "}</Fragment>)}</h1>
+      <p>{c.body}</p>
+      <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
+      <p class="note">{c.note}</p>
+    </div>
+    <div class="abanico">
+      {
+        abanico.map(({ src, alt, par }) => (
+          <div data-par={par}>
+            <figure class="marco reel">
+              <Foto src={src} alt={alt} sizes="(max-width: 760px) 50vw, 20vw" priority={src === ojo} />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5C8 10 8 14 8 19C12 17 16 14.5 19 12C16 9.5 12 7 8 5Z" /></svg>
+            </figure>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="pin">
+      <svg class="tz" viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path pathLength="1" d="M-20 640C160 560 300 720 470 660C640 600 560 470 480 540C410 610 600 760 800 640C960 540 1000 250 1140 220C1300 190 1320 400 1200 420C1080 440 1120 640 1460 560"></path>
+      </svg>
+      <h2>{c.steps.title}</h2>
+      <ol>
+        {
+          c.steps.items.map((step, i) => (
+            <li class="paso">
+              <div class="dicho">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+              <div class="telefono" aria-hidden="true">
+                {i === 0 && (
+                  <div class="chat">
+                    {ui.chat.map((line, j) => <span class:list={{ mia: j % 2 === 1 }}>{line}</span>)}
+                  </div>
+                )}
+                {i === 1 && (
+                  <div class="plan">
+                    <b>{ui.plan.title}</b>
+                    <span><i>{ui.plan.goalLabel}</i>{ui.plan.goal}</span>
+                    <span><i>{ui.plan.messageLabel}</i>{ui.plan.message}</span>
+                    {ui.plan.pieces.map(([day, format]) => <span class="pieza"><i>{day}</i>{format}</span>)}
+                  </div>
+                )}
+                {i === 2 && (
+                  <div class="creador">
+                    <Foto src={mar} alt="" sizes="320px" />
+                    <div>
+                      <b>{ui.creator[0]}</b>
+                      <span>{ui.creator[1]}</span>
+                      <em>{ui.creator[2]}</em>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="ejemplo">{c.example}</p>
+    </div>
+  </section>
+
+  <section class="escena">
+    <h2>{camino.title}</h2>
+    <ul class="camino">
+      {
+        camino.items!.map((item, i) => (
+          <li data-in={[-4, 3, -3, 4][i]}>
+            <figure class="marco">
+              <Foto src={fotosCamino[i]} alt="" sizes="(max-width: 760px) 88vw, 22vw" />
+              <span aria-hidden="true">{ui.chips[i]}</span>
+            </figure>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="mas" href={camino.link!.path}>{camino.link!.text}</a>
+  </section>
+
+  <section class="escena">
+    <div class="cabeza">
+      <h2>{creadores.title}</h2>
+      <p>{creadores.intro}</p>
+    </div>
+    <ul class="formatos">
+      {
+        ui.formats.map((name, i) => (
+          <li data-par={[-20, -70, -35, -90, -50][i]}>
+            <figure class="marco">
+              <Foto src={fotosFormato[i]} alt="" sizes="(max-width: 760px) 44vw, 17vw" />
+              <figcaption>{name}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Servicio>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 44vw;
+    align-items: center;
+    min-height: 100svh;
+    padding: 14svh 4vw 6svh;
+  }
+  .texto p {
+    max-width: 32em;
+    margin: 26px 0;
+  }
+  .texto .note {
+    margin: 18px 0 0;
+  }
+  .abanico {
+    position: relative;
+    height: 74svh;
+  }
+  .abanico > div {
+    position: absolute;
+    top: 12%;
+    left: 2%;
+  }
+  .abanico > div:nth-child(2) {
+    left: auto;
+    right: 0;
+    top: 16%;
+  }
+  .abanico > div:nth-child(3) {
+    left: 50%;
+    top: 4%;
+    margin-left: calc(min(19vw, 37svh) / -2);
+  }
+  .reel {
+    width: min(19vw, 37svh);
+    aspect-ratio: 9 / 16;
+    border: 6px solid #1b0a33;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+    rotate: -9deg;
+  }
+  div:nth-child(2) > .reel {
+    rotate: 9deg;
+  }
+  div:nth-child(3) > .reel {
+    rotate: -1deg;
+  }
+  .reel svg {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    width: 34px;
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  #historia {
+    height: 340svh;
+    margin-top: 10svh;
+    padding: 0;
+  }
+  #historia h2 {
+    position: absolute;
+    left: 4vw;
+    top: 17svh;
+    color: var(--durazno);
+    font-size: calc(2.6 * var(--u));
+  }
+  #historia .tz {
+    stroke-width: 5;
+  }
+  #historia .ejemplo {
+    position: absolute;
+    left: 4vw;
+    bottom: 7svh;
+  }
+  .paso {
+    position: absolute;
+    inset: 0;
+  }
+  .paso + .paso {
+    opacity: 0;
+  }
+  .dicho {
+    position: absolute;
+    left: 4vw;
+    top: 27svh;
+    width: 44vw;
+  }
+  .dicho h3 {
+    margin-bottom: 22px;
+    font-size: calc(6 * var(--u));
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  .telefono {
+    position: absolute;
+    right: 16vw;
+    top: 13svh;
+    width: 38svh;
+    height: 77svh;
+    overflow: hidden;
+    border: 10px solid #2b1257;
+    border-radius: 44px;
+    background: var(--claro);
+    box-shadow: 0 30px 80px rgb(224 75 102 / 0.28);
+    color: var(--tinta);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+    height: 100%;
+    padding: 28px 18px;
+  }
+  .chat span {
+    align-self: flex-start;
+    max-width: 86%;
+    padding: 14px 18px;
+    border-radius: 22px 22px 22px 5px;
+    background: #eae0f7;
+  }
+  .chat .mia {
+    align-self: flex-end;
+    border-radius: 22px 22px 5px;
+    background: var(--rosado);
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 36px 18px;
+  }
+  .plan b {
+    font-family: var(--titular);
+    font-size: 28px;
+  }
+  .plan span {
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #ffe3d6;
+  }
+  .plan i {
+    display: block;
+    color: #7a2405;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .plan .pieza {
+    display: flex;
+    justify-content: space-between;
+    background: #eae0f7;
+  }
+  .plan .pieza i {
+    color: var(--violeta);
+    font-size: inherit;
+  }
+  .creador {
+    height: 100%;
+  }
+  .creador :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .creador div {
+    position: absolute;
+    inset: auto 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--claro);
+  }
+  .creador b {
+    font-family: var(--titular);
+    font-size: 24px;
+  }
+  .creador em {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 999px;
+    background: var(--rosado);
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .camino {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.4vw;
+    margin: 7svh 0 4svh;
+  }
+  .camino li:nth-child(even) {
+    margin-top: 9svh;
+  }
+  .camino .marco {
+    height: 48svh;
+    margin-bottom: 22px;
+  }
+  .camino span {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: var(--claro);
+    color: var(--tinta);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .cabeza {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    gap: 4vw;
+  }
+  .formatos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    gap: 1.4vw;
+    margin-top: 12svh;
+  }
+  .formatos .marco {
+    height: 56svh;
+  }
+  .formatos li:nth-child(even) .marco {
+    height: 44svh;
+  }
+  .formatos figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 60px 18px 18px;
+    background: linear-gradient(transparent, rgb(12 8 26 / 0.85));
+    font-family: var(--titular);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .camino {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5vw;
+    }
+    .telefono {
+      right: 6vw;
+    }
+    .formatos figcaption {
+      padding: 50px 12px 14px;
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      min-height: 0;
+      padding: 14svh 6vw 0;
+    }
+    .abanico {
+      height: 98vw;
+    }
+    .reel {
+      width: 46vw;
+    }
+    .abanico > div {
+      left: -2vw;
+    }
+    .abanico > div:nth-child(2) {
+      right: -2vw;
+    }
+    .abanico > div:nth-child(3) {
+      margin-left: -23vw;
+    }
+    #historia {
+      height: auto;
+      margin-top: 0;
+      padding: 12svh 6vw 0;
+    }
+    #historia .pin {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+    #historia :is(h2, .ejemplo),
+    .paso,
+    .dicho,
+    .telefono {
+      position: relative;
+      inset: auto;
+      width: auto;
+    }
+    .paso {
+      margin-top: 44px;
+    }
+    .paso + .paso {
+      opacity: 1;
+    }
+    #historia .tz {
+      display: none;
+    }
+    #historia h2 {
+      font-size: 24px;
+    }
+    .dicho h3 {
+      font-size: 10vw;
+    }
+    .telefono {
+      width: 74vw;
+      height: 128vw;
+      margin: 28px auto 0;
+    }
+    .camino {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .camino li:nth-child(even) {
+      margin-top: 0;
+      padding-left: 14vw;
+    }
+    .camino li:nth-child(odd) {
+      padding-right: 14vw;
+    }
+    .camino .marco {
+      height: 84vw;
+    }
+    .cabeza {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .formatos {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 40px;
+    }
+    .formatos li .marco,
+    .formatos li:nth-child(even) .marco {
+      height: 62vw;
+    }
+    .formatos li:last-child {
+      grid-column: span 2;
+    }
+  }
+</style>

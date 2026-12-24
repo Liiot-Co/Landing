@@ -1,6 +1,10 @@
 ---
-/** Página de servicio: portada, bloques de contenido, pasos y preguntas. El texto vive en `t.services`. */
+/**
+ * Marco de las páginas de servicio: cabecera, preguntas y cierre.
+ * Cada página pone en el `slot` su propia composición (`components/servicios`).
+ */
 import "@/styles/landing.css";
+import "@/styles/servicio.css";
 import type { ImageMetadata } from "astro";
 import Layout from "@/components/layouts/Layout.astro";
 import Navbar from "@/components/Navbar.astro";
@@ -9,36 +13,20 @@ import Fondo from "@/components/landing/Fondo.astro";
 import Foto from "@/components/landing/Foto.astro";
 import { LIIOT_BOOKING_URL } from "@/constants/contact";
 
-interface Item {
-  title: string;
-  text: string;
-}
-interface Block {
-  title: string;
-  intro?: string;
-  items?: Item[];
-  table?: { caption: string; head: string[]; rows: string[][] };
-}
 interface Props {
   page: {
     metaTitle: string;
     metaDescription: string;
-    title: string[];
-    body: string;
-    note?: string;
-    imageAlt: string;
-    blocks: Block[];
-    steps: { title: string; items: Item[] };
-    faq: { title: string; items: Item[] };
+    faq: { title: string; items: { title: string; text: string }[] };
     closing: { title: string; body: string; cta: string; link: { text: string; path: string } };
   };
-  image: ImageMetadata;
+  /** Foto del cierre, decorativa. */
+  cierre: ImageMetadata;
   /** Acento del botón: rosado en las páginas de Bleepy. */
   rosado?: boolean;
 }
 
-const { page: c, image, rosado = false } = Astro.props;
-const boton = ["boton", { "boton--rosado": rosado }];
+const { page: c, cierre, rosado = false } = Astro.props;
 ---
 
 <Layout title={c.metaTitle} description={c.metaDescription} bodyClass="">
@@ -53,94 +41,39 @@ const boton = ["boton", { "boton--rosado": rosado }];
   <Navbar />
   <div class="landing">
     <Fondo />
-    <main>
-      <section id="servicio">
-        <div class="texto">
-          <h1>{c.title.map((line, i) => <Fragment>{i > 0 && <br />}{line}{" "}</Fragment>)}</h1>
-          <p>{c.body}</p>
-          <a class:list={boton} href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
-          {c.note && <p class="note">{c.note}</p>}
-        </div>
-        <figure class="ph" data-par="-60">
-          <Foto src={image} alt={c.imageAlt} sizes="(max-width: 760px) 88vw, 34vw" priority />
-        </figure>
-      </section>
+    <main class="servicio">
+      <slot />
 
-      {
-        c.blocks.map((block) => (
-          <section class="bloque">
-            <h2>{block.title}</h2>
-            {block.intro && <p class="intro">{block.intro}</p>}
-            {block.items && (
-              <ul>
-                {block.items.map((item) => (
-                  <li>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {block.table && (
-              <div class="tabla" role="region" aria-label={block.table.caption} tabindex="0">
-                <table>
-                  <caption>{block.table.caption}</caption>
-                  <thead>
-                    <tr>{block.table.head.map((cell) => <th scope="col">{cell}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {block.table.rows.map((row) => (
-                      <tr>{row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}</tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        ))
-      }
-
-      <section id="pasos" class="bloque">
-        <h2>{c.steps.title}</h2>
-        <svg class="tz" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            pathLength="1"
-            vector-effect="non-scaling-stroke"
-            d="M-20 120C90 60 180 40 280 90S420 190 520 130S640 30 760 90S900 180 1010 120S1160 40 1260 90S1400 130 1460 100"
-          ></path>
-        </svg>
-        <ol>
-          {
-            c.steps.items.map((step) => (
-              <li>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
-
-      <section class="bloque preguntas">
+      <section class="preguntas">
         <h2>{c.faq.title}</h2>
         <div>
           {
-            c.faq.items.map((item) => (
-              <article>
-                <h3>{item.title}</h3>
+            c.faq.items.map((item, i) => (
+              <details open={i === 0}>
+                <summary>
+                  <h3>{item.title}</h3>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9C8 10 10 16 12 16S16 10 20 9" />
+                  </svg>
+                </summary>
                 <p>{item.text}</p>
-              </article>
+              </details>
             ))
           }
         </div>
       </section>
 
-      <section class="bloque final">
-        <h2>{c.closing.title}</h2>
-        <p class="intro">{c.closing.body}</p>
-        <div class="acciones">
-          <a class:list={boton} href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
-          <a class="enlace" href={c.closing.link.path}>{c.closing.link.text}</a>
+      <section class="final escena">
+        <figure class="marco" data-in="-4">
+          <Foto src={cierre} alt="" sizes="(max-width: 760px) 88vw, 36vw" />
+        </figure>
+        <div>
+          <h2>{c.closing.title}</h2>
+          <p class="intro">{c.closing.body}</p>
+          <div class="acciones">
+            <a class:list={["boton", { "boton--rosado": rosado }]} href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
+            <a class="mas" href={c.closing.link.path}>{c.closing.link.text}</a>
+          </div>
         </div>
       </section>
     </main>
@@ -153,163 +86,78 @@ const boton = ["boton", { "boton--rosado": rosado }];
 </script>
 
 <style>
-  #servicio {
+  .preguntas {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4vw;
+  }
+  details {
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  }
+  summary {
     display: flex;
     align-items: center;
-    min-height: 100svh;
-    padding: 15svh 4vw 8svh;
-  }
-  .texto {
-    width: 50vw;
-  }
-  h1 {
-    font-size: calc(6.2 * var(--u));
-  }
-  .texto p {
-    max-width: 34em;
-    margin: 28px 0;
-  }
-  #servicio .ph {
-    right: 4vw;
-    top: 15svh;
-    width: 34vw;
-    height: 74svh;
-  }
-  .bloque {
-    padding: 14svh 4vw 0;
-  }
-  h2 {
-    max-width: 16em;
-    font-size: calc(4.6 * var(--u));
-    line-height: 0.96;
-  }
-  h3 {
-    margin: 0 0 8px;
-    font-family: var(--titular);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.12;
-  }
-  .intro {
-    max-width: 40em;
-    margin-top: 24px;
-  }
-  ul,
-  ol {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 48px 4vw;
-    margin: 6svh 0 0;
-    padding: 0;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    cursor: pointer;
     list-style: none;
   }
-  #pasos .tz {
-    position: relative;
-    left: -4vw;
-    display: block;
-    width: 100vw;
-    height: 22svh;
-    margin-top: 3svh;
-    stroke-width: 4;
+  summary::-webkit-details-marker {
+    display: none;
   }
-  #pasos ol {
-    margin-top: 2svh;
+  summary:focus-visible {
+    outline: 3px solid var(--durazno);
+    outline-offset: 3px;
   }
-  .tabla {
-    margin-top: 5svh;
-    overflow-x: auto;
-    border-radius: var(--radio);
-    background: rgb(12 8 26 / 0.62);
+  summary h3 {
+    margin: 0;
   }
-  table {
-    width: 100%;
-    min-width: 720px;
-    border-collapse: collapse;
-    font-size: 17px;
-    line-height: 1.4;
-    text-align: left;
+  summary svg {
+    flex: none;
+    width: 28px;
+    fill: none;
+    stroke: var(--trazo);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: rotate 0.25s;
   }
-  caption {
-    padding: 22px 24px 6px;
-    color: var(--nota);
-    font-size: 15px;
-    text-align: left;
+  details[open] summary svg {
+    rotate: 180deg;
   }
-  :is(th, td) {
-    padding: 16px 24px;
-    vertical-align: top;
-  }
-  thead th {
-    color: var(--violeta-claro);
-    font-weight: 700;
-  }
-  tbody tr {
-    border-top: 1px solid rgb(255 255 255 / 0.12);
-  }
-  .preguntas > div {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 48px 6vw;
-    margin-top: 6svh;
+  details p {
+    max-width: 40em;
+    padding-bottom: 26px;
   }
   .final {
-    padding-bottom: 10svh;
+    display: grid;
+    grid-template-columns: 36vw 1fr;
+    align-items: center;
+    gap: 6vw;
+    padding-bottom: 12svh;
+  }
+  .final .marco {
+    height: 62svh;
   }
   .acciones {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px 32px;
     margin-top: 36px;
   }
-  .enlace {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-  .enlace:hover {
-    color: var(--trazo);
-  }
   @media (max-width: 760px) {
-    #servicio {
-      display: block;
-      min-height: 0;
-      padding: 14svh 6vw 0;
-    }
-    .texto {
-      width: auto;
-    }
-    h1 {
-      font-size: 11vw;
-    }
-    #servicio .ph {
-      position: relative;
-      inset: auto;
-      width: auto;
-      height: 100vw;
-      margin-top: 40px;
-    }
-    .bloque {
-      padding: 12svh 6vw 0;
+    .preguntas,
+    .final {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
     .final {
       padding-bottom: 8svh;
     }
-    h2 {
-      font-size: 10vw;
+    .final .marco {
+      height: 88vw;
     }
-    ul,
-    ol,
-    .preguntas > div {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-    #pasos .tz {
-      left: -6vw;
-      height: 16svh;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary svg {
+      transition: none;
     }
   }
 </style>

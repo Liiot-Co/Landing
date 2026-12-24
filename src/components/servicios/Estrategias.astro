@@ -1,0 +1,474 @@
+---
+/** Estrategias de marketing: un trazo que pasa por seis paradas dibujadas y ejemplos que se apilan. */
+import Servicio from "@/components/Servicio.astro";
+import Foto from "@/components/landing/Foto.astro";
+import mariposa from "@/assets/landing/mariposa.jpg";
+import campo from "@/assets/landing/hero-campo.jpg";
+import mar from "@/assets/landing/mujer-mar.jpg";
+import grupo from "@/assets/landing/grupo.jpg";
+import aves from "@/assets/landing/aves.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { FIGURAS, ICONOS } from "@/scripts/landing/doodles";
+import { t } from "@/i18n";
+
+const c = t.services.estrategias;
+const ui = c.ui;
+const [tipos, ejemplos] = c.blocks;
+const dibujos = [ICONOS.libro(46), ICONOS.video(50), ICONOS.charla(48), ICONOS.lupa(48), ICONOS.carta(46), FIGURAS.corazon(50)];
+const pasos = [FIGURAS.estrella(52), FIGURAS.lii(48), FIGURAS.infinito(42)];
+---
+
+<Servicio page={c} cierre={aves} rosado>
+  <section class="hero escena">
+    <figure class="marco" data-par="-50">
+      <Foto src={mariposa} alt={c.imageAlt} sizes="(max-width: 760px) 88vw, 36vw" priority />
+    </figure>
+    <svg class="tz vuelo" viewBox="0 0 600 300" aria-hidden="true">
+      <path data-draw pathLength="1" d="M0 250C90 300 150 190 90 160C40 140 20 220 110 230C240 245 250 90 350 110C420 125 380 200 330 170C280 130 400 60 480 70"></path>
+      <path data-draw pathLength="1" transform="translate(530 60) rotate(14)" d={FIGURAS.mariposa(48)}></path>
+    </svg>
+    <div class="texto">
+      <h1>{c.title.map((line, i) => <Fragment>{i > 0 && <br />}{line}{" "}</Fragment>)}</h1>
+      <p>{c.body}</p>
+      <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
+    </div>
+  </section>
+
+  <section class="escena">
+    <h2 class="centro">{tipos.title}</h2>
+    <div class="ruta">
+      <svg class="tz" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          data-draw
+          vector-effect="non-scaling-stroke"
+          d="M50 -10C50 20 30 20 30 50C30 100 70 100 70 150S30 200 30 250S70 300 70 350S30 400 30 450S70 500 70 550C70 580 50 580 50 610"
+        ></path>
+      </svg>
+      <ul>
+        {
+          tipos.items!.map((item, i) => (
+            <li>
+              <div class="parada" aria-hidden="true">
+                <svg class="tz dibujo" viewBox="-62 -62 124 124"><path data-draw pathLength="1" d={dibujos[i]} /></svg>
+              </div>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>{ejemplos.title}</h2>
+    <p class="intro">{ejemplos.intro}</p>
+    <ul class="pila">
+      {
+        ejemplos.table!.rows.map(([goal, strategy, action, metric], i) => (
+          <li style={`--i:${i}`}>
+            <div class="meta">
+              <h3>{goal}</h3>
+              <p><strong>{strategy}.</strong> {action}.</p>
+              <p class="medida"><strong>{ui.measure}</strong> {metric.charAt(0).toLowerCase() + metric.slice(1)}.</p>
+            </div>
+            <div class="vista" aria-hidden="true">
+              {i === 0 && [mar, campo, grupo].map((src) => (
+                <figure class="marco"><Foto src={src} alt="" sizes="(max-width: 760px) 30vw, 13vw" /></figure>
+              ))}
+              {i === 1 && ui.slides.map((text, j) => <span class="lamina"><b>{j + 1}</b>{text}</span>)}
+              {i === 2 && (
+                <div class="local">
+                  <div class="mapa">
+                    <svg class="tz" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice">
+                      <path d="M-10 110C60 120 70 50 130 60S200 120 310 30" />
+                      <path class="calle" d="M60 -10C70 50 40 90 90 150M190 -10C180 40 230 90 210 150" />
+                      <circle cx="150" cy="66" r="9" />
+                    </svg>
+                  </div>
+                  <b>{ui.listing[0]}</b>
+                  <span>{ui.listing[1]}</span>
+                  <em>{ui.listing[2]}</em>
+                </div>
+              )}
+              {i === 3 && (
+                <div class="mensajes">
+                  <span>{ui.message[0]}</span>
+                  <span class="mia">{ui.message[1]}</span>
+                </div>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="ejemplo">{ejemplos.table!.caption}</p>
+    <a class="mas" href={ejemplos.link!.path}>{ejemplos.link!.text}</a>
+  </section>
+
+  <section class="escena">
+    <h2>{c.steps.title}</h2>
+    <ol class="pasos">
+      {
+        c.steps.items.map((step, i) => (
+          <li>
+            <div class="figura" aria-hidden="true">
+              <svg class="tz dibujo" viewBox="-64 -64 128 128"><path data-draw pathLength="1" d={pasos[i]} /></svg>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Servicio>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 36vw 1fr;
+    align-items: center;
+    gap: 6vw;
+    min-height: 100svh;
+    padding: 15svh 4vw 8svh;
+  }
+  .hero .marco {
+    height: 74svh;
+  }
+  .texto {
+    padding-top: 12svh;
+  }
+  .texto p {
+    max-width: 34em;
+    margin: 28px 0;
+  }
+  .hero .vuelo {
+    inset: 11svh 6vw auto auto;
+    width: 40vw;
+    height: 24svh;
+    stroke-width: 5;
+  }
+
+  .centro {
+    margin: 0 auto;
+    text-align: center;
+  }
+  .ruta {
+    position: relative;
+    margin-top: 6svh;
+  }
+  .ruta > .tz {
+    left: 14vw;
+    width: 64vw;
+    stroke-width: 4;
+  }
+  .ruta li {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5vw;
+    height: 46svh;
+    min-height: 330px;
+  }
+  .ruta li > div:last-child {
+    max-width: 30em;
+  }
+  .ruta li:nth-child(even) .parada {
+    order: 2;
+  }
+  .ruta li:nth-child(even) > div:last-child {
+    justify-self: end;
+  }
+  .ruta h3 {
+    font-size: calc(2.7 * var(--u));
+  }
+  /* El fondo tapa el trazo: la línea llega a la parada y sale de ella. */
+  .parada {
+    position: relative;
+    justify-self: center;
+    width: 38svh;
+    height: 38svh;
+    min-width: 270px;
+    min-height: 270px;
+    padding: 7svh;
+    border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+    background: #8247cc;
+  }
+  li:nth-child(3n + 2) .parada {
+    background: var(--trazo);
+  }
+  li:nth-child(3n) .parada {
+    background: var(--rosado);
+  }
+  .parada .tz {
+    stroke: var(--claro);
+    stroke-width: 4;
+  }
+
+  .pila {
+    margin-top: 6svh;
+  }
+  .pila li {
+    position: sticky;
+    top: calc(13svh + var(--i) * 18px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4vw;
+    min-height: 66svh;
+    margin-bottom: 24px;
+    padding: 5svh 4vw;
+    border-radius: 40px;
+    background: #5a228b;
+    box-shadow: 0 -10px 40px rgb(12 8 26 / 0.35);
+  }
+  .pila li:nth-child(2) {
+    background: var(--rosado);
+    color: var(--tinta);
+  }
+  .pila li:nth-child(3) {
+    background: var(--claro);
+    color: var(--tinta);
+  }
+  .pila li:nth-child(4) {
+    background: var(--trazo);
+    color: var(--tinta);
+  }
+  .pila h3 {
+    margin-bottom: 24px;
+    font-size: calc(4.4 * var(--u));
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+  .pila p {
+    max-width: 28em;
+    color: inherit;
+  }
+  .medida {
+    margin-top: 18px;
+  }
+  .vista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: var(--tinta);
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .vista .marco {
+    width: 12vw;
+    aspect-ratio: 9 / 16;
+    border-radius: 20px;
+  }
+  .vista .marco:nth-child(2) {
+    translate: 0 -24px;
+  }
+  .lamina {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 190px;
+    height: 250px;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--claro);
+    box-shadow: 0 12px 30px rgb(27 10 51 / 0.3);
+    font-size: 21px;
+    line-height: 1.2;
+    rotate: -6deg;
+  }
+  .lamina + .lamina {
+    margin-left: -40px;
+    background: #ffe3d6;
+    rotate: 2deg;
+  }
+  .lamina + .lamina + .lamina {
+    background: #eae0f7;
+    rotate: 8deg;
+  }
+  .lamina b {
+    font-family: var(--titular);
+    font-size: 52px;
+    line-height: 1;
+  }
+  .local {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(380px, 100%);
+    padding: 16px 16px 20px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 16px 50px rgb(27 10 51 / 0.2);
+  }
+  .local b {
+    padding: 0 8px;
+    font-family: var(--titular);
+    font-size: 25px;
+  }
+  .local span {
+    padding: 0 8px;
+  }
+  .local em {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 999px;
+    background: var(--violeta);
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+  }
+  .mapa {
+    position: relative;
+    height: 170px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #efe6fa;
+  }
+  .mapa .tz {
+    stroke-width: 6;
+  }
+  .mapa .calle {
+    stroke: #cdb8ea;
+  }
+  .mapa circle {
+    fill: var(--violeta);
+    stroke: #fff;
+  }
+  .mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(400px, 100%);
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .mensajes span {
+    align-self: flex-start;
+    max-width: 88%;
+    padding: 20px 24px;
+    border-radius: 28px 28px 28px 6px;
+    background: var(--claro);
+  }
+  .mensajes .mia {
+    align-self: flex-end;
+    border-radius: 28px 28px 6px;
+    background: #ffd6c2;
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+    margin-top: 5svh;
+  }
+  .figura {
+    width: 200px;
+    height: 200px;
+    margin: 0 0 16px -10px;
+  }
+  .figura .tz {
+    stroke-width: 4;
+  }
+  @media (max-width: 760px) {
+    .hero {
+      display: block;
+      min-height: 0;
+      padding: 14svh 6vw 0;
+    }
+    .hero .marco {
+      height: 96vw;
+    }
+    .texto {
+      padding-top: 36px;
+    }
+    .hero .vuelo {
+      display: none;
+    }
+    .centro {
+      text-align: left;
+    }
+    .ruta > .tz {
+      left: -4vw;
+      width: 50vw;
+    }
+    .ruta li {
+      grid-template-columns: 30vw 1fr;
+      gap: 6vw;
+      height: auto;
+      min-height: 220px;
+    }
+    .ruta li:nth-child(even) .parada {
+      order: 0;
+    }
+    .ruta li:nth-child(even) > div:last-child {
+      justify-self: start;
+    }
+    .ruta h3 {
+      font-size: 24px;
+    }
+    .parada {
+      width: 30vw;
+      height: 30vw;
+      padding: 5.5vw;
+      min-width: 0;
+      min-height: 0;
+    }
+    .pila li {
+      top: calc(84px + var(--i) * 10px);
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 28px;
+      min-height: 0;
+      padding: 32px 6vw;
+      border-radius: 32px;
+    }
+    .pila h3 {
+      margin-bottom: 14px;
+      font-size: 9.5vw;
+    }
+    .vista {
+      height: 250px;
+    }
+    .vista .marco {
+      width: 23vw;
+    }
+    .lamina {
+      width: 27vw;
+      height: 170px;
+      padding: 12px;
+      font-size: 15px;
+    }
+    .lamina + .lamina {
+      margin-left: -22px;
+    }
+    .mapa {
+      height: 90px;
+    }
+    .mensajes {
+      font-size: 18px;
+    }
+    .pasos {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .figura {
+      width: 140px;
+      height: 140px;
+    }
+  }
+  /* Pantallas bajas: apiladas taparían el texto. */
+  @media (max-height: 640px) {
+    .pila li {
+      position: relative;
+      top: 0;
+    }
+  }
+</style>

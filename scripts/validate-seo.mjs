@@ -6,6 +6,7 @@ const filesToCheck = [
   "dist/index.html",
   "dist/software-a-la-medida/index.html",
   "dist/bleepy/index.html",
+  "dist/estrategias-de-marketing/index.html",
   "dist/parrilla-de-contenido/index.html",
   "dist/sitemap-index.xml",
   "dist/robots.txt",

@@ -16,7 +16,8 @@ Ubicación: Colombia (cobertura global)
 ## Páginas
 
 - [Software a la medida](https://www.liiot.app/software-a-la-medida/): Desarrollo de software a la medida y automatización de procesos para empresas en Colombia.
-- [Bleepy](https://www.liiot.app/bleepy/): Plan de contenido con IA y creadores de contenido para marcas.
+- [Bleepy](https://www.liiot.app/bleepy/): Estrategias de marketing con IA y creadores de contenido para marcas.
+- [Estrategias de marketing](https://www.liiot.app/estrategias-de-marketing/): Tipos, ejemplos por objetivo y cómo crear la tuya.
 - [Parrilla de contenido](https://www.liiot.app/parrilla-de-contenido/): Qué es, cómo hacerla y un ejemplo.
 - [Nosotros](https://www.liiot.app/nosotros/): Misión, visión y equipo.
 

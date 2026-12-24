@@ -1,0 +1,568 @@
+---
+/** Parrilla de contenido: de la mesa revuelta al tablero de la semana, y una publicación por dentro. */
+import Servicio from "@/components/Servicio.astro";
+import Foto from "@/components/landing/Foto.astro";
+import tintas from "@/assets/landing/bleepy-tintas.jpg";
+import textura from "@/assets/landing/textura-custom.jpg";
+import fondo from "@/assets/landing/textura-fondo.jpg";
+import campo from "@/assets/landing/hero-campo.jpg";
+import atardecer from "@/assets/landing/cierre-atardecer.jpg";
+import grupo from "@/assets/landing/grupo.jpg";
+import mar from "@/assets/landing/mujer-mar.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { ICONOS } from "@/scripts/landing/doodles";
+import { t } from "@/i18n";
+
+const c = t.services.parrilla;
+const ui = c.ui;
+const [partes, semana] = c.blocks;
+const rows = semana.table!.rows;
+const fotos = [fondo, textura, null, campo, atardecer];
+/** Días con publicación en el calendario del paso 3, y su tema. */
+const MES: Record<number, number> = { 1: 0, 3: 1, 4: 2, 8: 3, 10: 0, 12: 1, 15: 2, 17: 0, 18: 3, 22: 1, 24: 2, 26: 0 };
+---
+
+<Servicio page={c} cierre={mar} rosado>
+  <section class="hero escena">
+    <h1>{c.title.map((line, i) => <Fragment>{i > 0 && <br />}{line}{" "}</Fragment>)}</h1>
+    <div class="texto">
+      <p>{c.body}</p>
+      <a class="boton boton--rosado" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.closing.cta}</a>
+    </div>
+    <div class="mesa">
+      <figure class="marco"><Foto src={tintas} alt={c.imageAlt} sizes="(max-width: 760px) 88vw, 46vw" priority /></figure>
+      <div class="notas" aria-hidden="true">
+        {rows.map(([day, , , topic], i) => <div data-par={[-40, -120, -70, -150, -90][i]}><span><b>{day}</b>{topic}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="escena">
+    <h2>{semana.title}</h2>
+    <p class="intro">{semana.intro}</p>
+    <ol class="tablero">
+      {
+        rows.map(([day, channel, goal, topic, cta], i) => (
+          <li data-in={[-10, 7, -6, 9, -8][i]}>
+            <h3>{day}</h3>
+            <div class="vista" aria-hidden="true">
+              {fotos[i] && <Foto src={fotos[i]!} alt="" sizes="(max-width: 760px) 34vw, 17vw" />}
+              {i === 0 && <div class="taza"><svg class="tz dibujo" viewBox="-62 -62 124 124"><path data-draw pathLength="1" d={ICONOS.taza(46)} /></svg></div>}
+              {i === 1 && <div class="encuesta">{ui.poll.map((option) => <span>{option}</span>)}</div>}
+              {i === 2 && <div class="carrusel"><i></i><i></i><span>{ui.slide}</span></div>}
+              {i === 3 && <svg class="play" viewBox="0 0 24 24"><path d="M8 5C8 10 8 14 8 19C12 17 16 14.5 19 12C16 9.5 12 7 8 5Z" /></svg>}
+            </div>
+            <div class="datos">
+              <p class="tema">{topic}</p>
+              <p>{channel}</p>
+              <p class:list={["objetivo", `o${i}`]}>{goal}</p>
+              <p class="cta">{cta}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="ejemplo">{semana.table!.caption}</p>
+  </section>
+
+  <section class="anatomia escena">
+    <div class="post" data-in="-5" aria-hidden="true">
+      <span class="linea"><i>1</i>{ui.post.when}</span>
+      <span class="linea"><i>2</i>{ui.post.goal}</span>
+      <div class="foto">
+        <Foto src={grupo} alt="" sizes="(max-width: 760px) 80vw, 28vw" focus="50% 30%" />
+        <span><i>3</i>{ui.post.topic}</span>
+      </div>
+      <span class="linea"><i>4</i>{ui.post.cta}</span>
+      <span class="linea"><i>5</i>{ui.post.owner}</span>
+      <span class="linea"><i>6</i>{ui.post.result}</span>
+    </div>
+    <div>
+      <h2>{partes.title}</h2>
+      <ol>
+        {partes.items!.map((item, i) => <li><i aria-hidden="true">{i + 1}</i><div><h3>{item.title}</h3><p>{item.text}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="escena">
+    <h2>{c.steps.title}</h2>
+    <ol class="pasos">
+      {
+        c.steps.items.map((step, i) => (
+          <li>
+            <div class="muestra" aria-hidden="true">
+              {i === 0 && <div class="metas">{ui.goals.map((goal, j) => <span class:list={{ elegida: j === 0 }}>{goal}</span>)}</div>}
+              {i === 1 && <div class="temas">{ui.themes.map((theme, j) => <span class={`t${j}`} data-in={[-12, 10, 8, -9][j]}>{theme}</span>)}</div>}
+              {i === 2 && <div class="mes">{Array.from({ length: 28 }, (_, d) => <i class={d in MES ? `t${MES[d]}` : undefined}></i>)}</div>}
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Servicio>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 50vw;
+    grid-template-rows: auto 1fr;
+    gap: 4svh 3vw;
+    min-height: 100svh;
+    padding: 17svh 4vw 6svh;
+  }
+  .hero h1 {
+    align-self: end;
+  }
+  .texto {
+    grid-row: 2;
+  }
+  .texto p {
+    margin-bottom: 28px;
+  }
+  .mesa {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+    height: 74svh;
+  }
+  .mesa .marco {
+    height: 100%;
+    margin: 0 2vw;
+  }
+  .notas > div {
+    position: absolute;
+    left: -1vw;
+    top: 8%;
+  }
+  .notas > div:nth-child(2) {
+    left: 27vw;
+    top: 4%;
+  }
+  .notas > div:nth-child(3) {
+    left: 13vw;
+    top: 37%;
+  }
+  .notas > div:nth-child(4) {
+    left: 32vw;
+    top: 48%;
+  }
+  .notas > div:nth-child(5) {
+    left: 3vw;
+    top: 70%;
+  }
+  .notas span {
+    display: block;
+    width: 15vw;
+    min-width: 170px;
+    padding: 16px 18px 20px;
+    border-radius: 14px;
+    background: var(--claro);
+    box-shadow: 0 14px 34px rgb(12 8 26 / 0.45);
+    color: var(--tinta);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+    rotate: -7deg;
+  }
+  .notas b {
+    display: block;
+    color: #a52c4b;
+    font-size: 14px;
+  }
+  .notas > div:nth-child(2) > span {
+    background: #ffd6c2;
+    rotate: 6deg;
+  }
+  .notas > div:nth-child(3) > span {
+    background: #e4d6f6;
+    rotate: 3deg;
+  }
+  .notas > div:nth-child(4) > span {
+    rotate: -4deg;
+  }
+  .notas > div:nth-child(5) > span {
+    background: #ffc9d3;
+    rotate: 5deg;
+  }
+
+  .tablero {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 6svh;
+    padding: 22px;
+    border-radius: 36px;
+    background: var(--claro);
+    color: var(--tinta);
+  }
+  .tablero li {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 12px 18px;
+    border-radius: 22px;
+    background: #f0e8fa;
+  }
+  .tablero h3 {
+    padding: 0 6px 6px;
+    font-size: 24px;
+  }
+  .tablero .vista {
+    position: relative;
+    height: 25svh;
+    min-height: 180px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--rosado);
+  }
+  .tablero .vista > :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .taza {
+    position: absolute;
+    inset: 18%;
+  }
+  .taza .tz {
+    stroke: var(--claro);
+    stroke-width: 4;
+  }
+  .encuesta {
+    position: absolute;
+    inset: 0 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .encuesta span {
+    padding: 12px 6px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .carrusel :is(i, span) {
+    position: absolute;
+    inset: 16% 30% 16% 10%;
+    border-radius: 14px;
+    background: #ffc9d3;
+  }
+  .carrusel i:nth-child(1) {
+    translate: 34% 0;
+    scale: 0.84;
+    background: #e88a9e;
+  }
+  .carrusel i:nth-child(2) {
+    translate: 17% 0;
+    scale: 0.92;
+  }
+  .carrusel span {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    background: var(--claro);
+    font-family: var(--titular);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+  }
+  .play {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    width: 38px;
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .datos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px 6px 0;
+  }
+  .datos p {
+    color: #43325c;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .datos .tema {
+    color: var(--tinta);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .datos .objetivo {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #5a228b;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .datos .o1 {
+    background: #1b0a33;
+  }
+  .datos .o2 {
+    background: var(--rosado);
+    color: var(--tinta);
+  }
+  .datos .o4 {
+    background: var(--trazo);
+    color: var(--tinta);
+  }
+  .datos .cta {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .anatomia {
+    display: grid;
+    grid-template-columns: 32vw 1fr;
+    align-items: center;
+    gap: 6vw;
+  }
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 34px;
+    background: var(--claro);
+    color: var(--tinta);
+    font-size: 17px;
+    font-weight: 500;
+    rotate: -2deg;
+  }
+  .anatomia i {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--rosado);
+    color: var(--tinta);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .linea {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .foto {
+    position: relative;
+    height: 34svh;
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  .foto :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto span {
+    position: absolute;
+    inset: auto 12px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--claro);
+    font-weight: 700;
+  }
+  .anatomia ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 3vw;
+    margin-top: 5svh;
+  }
+  .anatomia li {
+    display: flex;
+    gap: 14px;
+  }
+
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    margin-top: 6svh;
+  }
+  .muestra {
+    display: grid;
+    place-items: center;
+    height: 300px;
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: var(--radio);
+    background: rgb(90 34 139 / 0.72);
+    color: var(--tinta);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .metas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .metas span {
+    padding: 12px 22px;
+    border: 2px solid rgb(255 255 255 / 0.3);
+    border-radius: 999px;
+    color: var(--nota);
+  }
+  .metas .elegida {
+    border-color: transparent;
+    background: var(--claro);
+    color: var(--tinta);
+    font-size: 22px;
+    rotate: -3deg;
+  }
+  .temas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+  }
+  .temas span {
+    display: grid;
+    place-items: center;
+    height: 112px;
+    padding: 8px;
+    border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .t0 {
+    background: #ffb08f;
+  }
+  .t1 {
+    background: #cba9f2;
+  }
+  .t2 {
+    background: #ff9db0;
+  }
+  .t3 {
+    background: #ffe3a8;
+  }
+  .mes {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 340px;
+  }
+  .mes i {
+    aspect-ratio: 1;
+    border-radius: 10px;
+  }
+  .mes i:not([class*="t"]) {
+    background: rgb(255 255 255 / 0.1);
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .tablero {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .tablero li {
+      grid-column: span 2;
+    }
+    .tablero li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+    .anatomia {
+      grid-template-columns: 40vw 1fr;
+      gap: 4vw;
+    }
+    .anatomia ol {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      display: block;
+      min-height: 0;
+      padding: 14svh 6vw 0;
+    }
+    .texto {
+      margin-top: 24px;
+    }
+    .mesa {
+      height: 116vw;
+      margin-top: 44px;
+    }
+    .mesa .marco {
+      margin: 0;
+    }
+    .notas span {
+      width: 42vw;
+      min-width: 0;
+      padding: 12px 14px 14px;
+      font-size: 15px;
+    }
+    .notas > div:nth-child(2) {
+      left: 47vw;
+      top: 12%;
+    }
+    .notas > div:nth-child(3) {
+      left: 6vw;
+      top: 36%;
+    }
+    .notas > div:nth-child(4) {
+      left: 45vw;
+      top: 50%;
+    }
+    .tablero {
+      grid-template-columns: 1fr;
+      margin-inline: -2vw;
+      padding: 12px;
+      border-radius: 30px;
+    }
+    .tablero li {
+      display: grid;
+      grid-template-columns: 34vw 1fr;
+      gap: 0 12px;
+    }
+    .tablero h3 {
+      grid-column: 1 / -1;
+    }
+    .tablero .vista {
+      height: auto;
+    }
+    .carrusel span {
+      padding: 4px;
+      font-size: 17px;
+    }
+    .datos {
+      padding: 0;
+    }
+    .anatomia,
+    .anatomia ol,
+    .pasos {
+      grid-template-columns: 1fr;
+    }
+    .anatomia {
+      gap: 48px;
+    }
+    .foto {
+      height: 70vw;
+    }
+    .pasos {
+      gap: 44px;
+    }
+  }
+</style>
