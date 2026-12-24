@@ -1,0 +1,67 @@
+---
+/** Misión o visión: una foto y su texto, que se ilumina con el scroll. */
+import type { ImageMetadata } from "astro";
+import Foto from "@/components/landing/Foto.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  text: string;
+  src: ImageMetadata;
+  alt: string;
+  lado: "izq" | "der";
+}
+
+const { id, title, text, src, alt, lado } = Astro.props;
+---
+
+<section id={id} class="proposito" data-lado={lado}>
+  <div class="pin">
+    <div class="shot"><Foto src={src} alt={alt} sizes="(max-width: 760px) 88vw, 36vw" /></div>
+    <div class="columna">
+      <h2>{title}</h2>
+      <p class="texto">{text.split(" ").map((word) => <Fragment><span>{word}</span>{" "}</Fragment>)}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proposito {
+    height: 240svh;
+  }
+  .columna {
+    position: absolute;
+    left: 47vw;
+    top: 50%;
+    width: 46vw;
+    translate: 0 -46%;
+  }
+  [data-lado="der"] .columna {
+    left: 4vw;
+  }
+  h2 {
+    margin-bottom: 28px;
+    font-size: calc(7.6 * var(--u));
+  }
+  .texto {
+    font-size: max(18px, calc(1.95 * var(--u)));
+    line-height: 1.4;
+    color: var(--claro);
+  }
+  @media (max-width: 760px) {
+    .columna,
+    [data-lado="der"] .columna {
+      left: 6vw;
+      top: 45svh;
+      width: 88vw;
+      translate: none;
+    }
+    h2 {
+      margin-bottom: 14px;
+      font-size: 14vw;
+    }
+    .texto {
+      font-size: min(18px, 2.35svh);
+    }
+  }
+</style>

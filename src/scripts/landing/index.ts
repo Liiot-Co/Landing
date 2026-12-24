@@ -6,6 +6,7 @@ import { florece } from "./florece";
 import { giro } from "./giro";
 import { hero } from "./hero";
 import { junte } from "./junte";
+import { equipo, pasos, proposito } from "./nosotros";
 import { parallax } from "./parallax";
 import { puente } from "./puente";
 import { que } from "./que";
@@ -22,6 +23,12 @@ const SCENES: Record<string, (el: HTMLElement) => Scene> = {
   custom,
   bleepy: parallax,
   agendar: cierre,
+  // Página Nosotros
+  nosotros: parallax,
+  mision: proposito,
+  vision: proposito,
+  equipo,
+  pasos,
 };
 
 /** Arranca la landing y devuelve la función que la desmonta. */

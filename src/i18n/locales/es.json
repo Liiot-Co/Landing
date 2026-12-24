@@ -34,6 +34,10 @@
       {
         "name": "Bleepy",
         "path": "/#bleepy"
+      },
+      {
+        "name": "Nosotros",
+        "path": "/nosotros/"
       }
     ]
   },
@@ -192,15 +196,18 @@
     "members": {
       "dana": {
         "name": "Dana Sofia Sánchez",
-        "role": "CEO"
+        "role": "CEO",
+        "focus": "Dirección estratégica, desarrollo de negocio y visión de impacto."
       },
       "david": {
         "name": "David Ocaño",
-        "role": "CCO"
+        "role": "CCO",
+        "focus": "Estrategia comercial, alianzas y experiencia del cliente."
       },
       "jean": {
         "name": "Jean Pierre Ortiz",
-        "role": "CTO"
+        "role": "CTO",
+        "focus": "Arquitectura de software, dirección técnica y estándares de ingeniería."
       }
     }
   },
@@ -217,7 +224,8 @@
     },
     "copyright": "© {year} Liiot. Todos los derechos reservados.",
     "backToTop": "Volver arriba ↑",
-    "tagline": "Tecnología humana para vivir mejor."
+    "tagline": "Tecnología humana para vivir mejor.",
+    "about": "Conoce al equipo"
   },
   "legal": {
     "updated": "Vigente desde el 24 de diciembre de 2026",
@@ -316,5 +324,72 @@
     "progressTemplate": "{placed} / {total} piezas",
     "success": "Listo. Por aquí sí se llega.",
     "cta": "Volver al inicio"
+  },
+  "about": {
+    "metaTitle": "Nosotros — Liiot",
+    "metaDescription": "Conoce a Liiot: nuestra misión, nuestra visión a 2032 y el equipo fundador que hace tecnología humana desde Bogotá, Colombia.",
+    "hero": {
+      "title": [
+        "Personas que",
+        "hacen tecnología",
+        "para personas."
+      ],
+      "body": "Liiot es una empresa de tecnología nueva, nacida en Bogotá. Hacemos software a medida para empresas y Bleepy, para marcas y creadores.",
+      "imageAlt": "Faroles de colores encendidos entre las ramas de un árbol"
+    },
+    "mission": {
+      "title": "Misión",
+      "text": "Convertimos la tecnología en una fuerza que potencia a las personas. Transformamos la complejidad técnica en soluciones simples y elegantes que siguen el ritmo de cada equipo, para que las organizaciones liberen todo su potencial y quienes las integran trabajen con más tiempo, energía y propósito.",
+      "imageAlt": "Mano abierta que sostiene una luz"
+    },
+    "vision": {
+      "title": "Visión",
+      "text": "Para 2032, seremos la empresa latinoamericana que lidera la tecnología del bienestar. Desde Colombia, acompañaremos a miles de equipos en la región con herramientas que elevan la manera de trabajar y demuestran que una empresa puede crecer mientras sus personas florecen.",
+      "imageAlt": "Mujer de espaldas mirando el atardecer sobre el mar"
+    },
+    "team": {
+      "title": "Quienes lo hacen",
+      "body": "Tres fundadores. Hablas directo con quien construye tu proyecto.",
+      "linkedin": "LinkedIn de {name}"
+    },
+    "steps": {
+      "title": "Cómo trabajamos",
+      "items": [
+        {
+          "title": "Escuchamos primero",
+          "text": "Nos sentamos contigo a entender qué le quita tiempo a tu gente."
+        },
+        {
+          "title": "Construimos juntos",
+          "text": "Cada semana ves algo funcionando y decides con nosotros el siguiente paso."
+        },
+        {
+          "title": "Crecemos juntos",
+          "text": "Seguimos contigo después del lanzamiento para que la herramienta crezca al ritmo de tu negocio."
+        }
+      ]
+    },
+    "company": {
+      "title": "La empresa",
+      "cta": "Planeamos juntos",
+      "facts": [
+        {
+          "label": "Razón social",
+          "value": "Liiot S.A.S."
+        },
+        {
+          "label": "NIT",
+          "value": "902099363"
+        },
+        {
+          "label": "Sede",
+          "value": "Bogotá, Colombia"
+        },
+        {
+          "label": "Productos",
+          "value": "Liiot Custom y Bleepy"
+        }
+      ]
+    }
   }
 }

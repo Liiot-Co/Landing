@@ -10,7 +10,10 @@ const year = String(new Date().getFullYear());
 
 <footer class="pie">
   <div class="columnas">
-    <p class="lema">{c.tagline}</p>
+    <div class="lema">
+      <p>{c.tagline}</p>
+      <a href="/nosotros/">{c.about}</a>
+    </div>
     <div>
       <h2>{c.contactHeading}</h2>
       <a href={`mailto:${LIIOT_EMAIL}`}>{LIIOT_EMAIL}</a>

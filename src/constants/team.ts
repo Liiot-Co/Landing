@@ -1,12 +1,17 @@
 /**
  * Equipo fundador de Liiot. Alimenta los nodos Person del JSON-LD (`SEO.astro`).
  */
+import type { ImageMetadata } from "astro";
 import { t } from "@/i18n";
 
 export interface TeamMember {
   name: string;
   role: string;
+  /** De qué se encarga. */
+  focus: string;
   linkedin: string;
+  /** Retrato real. Mientras falte, la tarjeta muestra un dibujo de un solo trazo. */
+  photo?: ImageMetadata;
 }
 
 const m = t.team.members;

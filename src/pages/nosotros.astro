@@ -1,0 +1,325 @@
+---
+/** Nosotros: quiénes somos, misión, visión, equipo fundador y datos de la empresa. */
+import "@/styles/landing.css";
+import { Linkedin } from "lucide-astro";
+import Layout from "@/components/layouts/Layout.astro";
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import Fondo from "@/components/landing/Fondo.astro";
+import Foto from "@/components/landing/Foto.astro";
+import Proposito from "@/components/nosotros/Proposito.astro";
+import faroles from "@/assets/landing/faroles.jpg";
+import manoLuz from "@/assets/landing/mano-luz.jpg";
+import mujerMar from "@/assets/landing/mujer-mar.jpg";
+import textura from "@/assets/landing/textura-custom.jpg";
+import { LIIOT_BOOKING_URL } from "@/constants/contact";
+import { TEAM_MEMBERS } from "@/constants/team";
+import { DOODLES } from "@/scripts/landing/doodles";
+import { t } from "@/i18n";
+
+const c = t.about;
+/** Dibujo de cada fundador: sol, corazón y rizos; y la zona de la textura que lo enmarca. */
+const retratos = [
+  { figura: DOODLES[3](62), focus: "15% 10%" },
+  { figura: DOODLES[2](58), focus: "60% 55%" },
+  { figura: DOODLES[1](50), focus: "90% 100%" },
+];
+---
+
+<Layout title={c.metaTitle} description={c.metaDescription} bodyClass="">
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="/fonts/bricolage-grotesque-variable.woff2"
+    crossorigin
+  />
+  <Navbar />
+  <div class="landing">
+    <Fondo />
+    <main>
+      <section id="nosotros">
+        <h1>{c.hero.title.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</h1>
+        <p>{c.hero.body}</p>
+        <figure class="ph" data-par="-70">
+          <Foto src={faroles} alt={c.hero.imageAlt} sizes="(max-width: 760px) 88vw, 30vw" priority />
+        </figure>
+      </section>
+
+      <Proposito id="mision" lado="izq" title={c.mission.title} text={c.mission.text} src={manoLuz} alt={c.mission.imageAlt} />
+      <Proposito id="vision" lado="der" title={c.vision.title} text={c.vision.text} src={mujerMar} alt={c.vision.imageAlt} />
+
+      <section id="equipo">
+        <h2>{c.team.title}</h2>
+        <p class="intro">{c.team.body}</p>
+        <ul class="personas">
+          {
+            TEAM_MEMBERS.map((member, i) => (
+              <li class="persona">
+                <div class="retrato">
+                  {member.photo ? (
+                    <Foto src={member.photo} alt={member.name} sizes="(max-width: 760px) 88vw, 29vw" />
+                  ) : (
+                    <>
+                      <Foto src={textura} alt="" sizes="(max-width: 760px) 88vw, 29vw" focus={retratos[i].focus} />
+                      <svg viewBox="-110 -110 220 220" aria-hidden="true">
+                        <path pathLength="1" d={retratos[i].figura} />
+                      </svg>
+                    </>
+                  )}
+                </div>
+                <h3>{member.name}</h3>
+                <p class="cargo">{member.role}</p>
+                <p>{member.focus}</p>
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={c.team.linkedin.replace("{name}", member.name)}
+                >
+                  <Linkedin size={22} aria-hidden="true" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="pasos">
+        <h2>{c.steps.title}</h2>
+        <svg class="tz" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            pathLength="1"
+            vector-effect="non-scaling-stroke"
+            d="M-20 120C90 60 180 40 280 90S420 190 520 130S640 30 760 90S900 180 1010 120S1160 40 1260 90S1400 130 1460 100"
+          ></path>
+        </svg>
+        <ol>
+          {c.steps.items.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="empresa">
+        <h2>{c.company.title}</h2>
+        <dl>
+          {c.company.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="boton" href={LIIOT_BOOKING_URL} target="_blank" rel="noopener noreferrer">{c.company.cta}</a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<script>
+  import "@/scripts/landing";
+</script>
+
+<style>
+  #nosotros {
+    min-height: 100svh;
+  }
+  h1 {
+    position: absolute;
+    left: 4vw;
+    top: 24svh;
+    z-index: 1;
+    font-size: calc(7.6 * var(--u));
+  }
+  #nosotros p {
+    position: absolute;
+    left: 4vw;
+    bottom: 12svh;
+    width: 34vw;
+  }
+  #nosotros .ph {
+    right: 8vw;
+    top: 15svh;
+    width: 30vw;
+    height: 74svh;
+  }
+  #equipo,
+  #pasos,
+  #empresa {
+    padding: 14svh 4vw 0;
+  }
+  h2 {
+    font-size: calc(6.4 * var(--u));
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-family: var(--titular);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .intro {
+    margin-top: 24px;
+  }
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .personas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5vw;
+    margin-top: 7svh;
+  }
+  /* Escalonadas, como el collage de la portada. */
+  .persona:nth-child(2) {
+    margin-top: 9svh;
+  }
+  .persona:nth-child(3) {
+    margin-top: 3svh;
+  }
+  .retrato {
+    position: relative;
+    height: min(56svh, 34vw);
+    margin-bottom: 22px;
+    overflow: hidden;
+    border-radius: var(--radio);
+  }
+  .retrato :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .retrato svg {
+    position: absolute;
+    inset: 12%;
+    width: 76%;
+    height: 76%;
+    fill: none;
+    stroke: var(--claro);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .retrato path {
+    stroke-dasharray: 1 1.2;
+  }
+  .cargo {
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--violeta-claro);
+  }
+  .persona a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 6px 0 0 -11px;
+    border-radius: 12px;
+  }
+  .persona a:hover {
+    color: var(--trazo);
+  }
+  #pasos .tz {
+    position: relative;
+    left: -4vw;
+    display: block;
+    width: 100vw;
+    height: 24svh;
+    margin-top: 3svh;
+    stroke-width: 4;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4vw;
+    margin-top: 2svh;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 28px 4vw;
+    margin: 6svh 0;
+  }
+  dt {
+    font-size: 15px;
+    color: var(--nota);
+  }
+  dd {
+    margin: 4px 0 0;
+    font-family: var(--titular);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  #empresa {
+    padding-bottom: 10svh;
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    #nosotros .ph {
+      right: 4vw;
+    }
+  }
+  @media (max-width: 760px) {
+    #nosotros {
+      min-height: 0;
+      padding: 14svh 6vw 10svh;
+    }
+    h1,
+    #nosotros p,
+    #nosotros .ph {
+      position: relative;
+      inset: auto;
+      width: auto;
+    }
+    h1 {
+      font-size: 11vw;
+    }
+    #nosotros p {
+      margin: 24px 0 36px;
+    }
+    #nosotros .ph {
+      height: 100vw;
+    }
+    #equipo,
+    #pasos,
+    #empresa {
+      padding: 12svh 6vw 0;
+    }
+    #empresa {
+      padding-bottom: 8svh;
+    }
+    h2 {
+      font-size: 13vw;
+    }
+    .personas,
+    ol {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+    .persona:nth-child(n) {
+      margin-top: 0;
+    }
+    .retrato {
+      height: 78vw;
+    }
+    #pasos .tz {
+      left: -6vw;
+      height: 16svh;
+    }
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
