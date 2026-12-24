@@ -120,29 +120,70 @@ body:has(.landing) {
 
 /* #CB430F y no el naranja de marca: el blanco sobre #FF6A33 da solo 2,85:1. */
 .boton {
+  /* Botón físico: `--canto` es el grosor que se hunde al pulsar. */
+  --canto: 4px;
+  --cara: #cb430f;
+  --borde: #7a2405;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   min-height: 52px;
   padding: 0 30px;
+  overflow: hidden;
   border-radius: 999px;
-  background: #cb430f;
+  background: var(--cara);
+  box-shadow:
+    inset 0 2px 1px rgb(255 214 194 / 0.55),
+    inset 0 -3px 5px rgb(0 0 0 / 0.2),
+    0 var(--canto) 0 var(--borde),
+    0 calc(var(--canto) + 6px) 16px rgb(0 0 0 / 0.4);
   color: #fff;
   font-size: 17px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    translate 0.12s ease-out,
+    box-shadow 0.12s ease-out;
 }
 
-.boton:hover {
-  background: #b03808;
+/* Destello: pasa por detrás del texto para no taparlo. */
+.boton::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(255 226 190 / 0.75) 50%, transparent);
+  transform: translateX(-130%) skewX(-18deg);
+}
+
+.boton:is(:hover, :focus-visible)::before {
+  transform: translateX(260%) skewX(-18deg);
+  transition: transform 0.75s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+
+.boton:active {
+  translate: 0 calc(var(--canto) - 1px);
+  box-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.35),
+    0 1px 0 var(--borde),
+    0 3px 8px rgb(0 0 0 / 0.4);
 }
 
 .boton--rosado {
-  background: #c93a57;
+  --cara: #c93a57;
+  --borde: #741a30;
 }
 
-.boton--rosado:hover {
-  background: #b02f4a;
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+  }
+  .boton::before {
+    display: none;
+  }
 }
 
 :is(.landing, .legal, .nav, .pie) :is(a, button):focus-visible {
